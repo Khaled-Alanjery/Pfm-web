@@ -1,0 +1,49 @@
+{
+  "_status": "Impact section, Khaled 9 Dec 17:18. Steps follow the Histories: rain, war, negligence. Heat and dust are left out of Impact. A slider named \"Weather / Wound\" sorts the impacts into what comes back (weather) and what does not (wound); negligence runs through all. Prosthetic side: modules and their adjustability only, no sensors. Text box: the same green box as Condition.",
+  "slider": {
+    "name": "Weather / Wound",
+    "weather": "comes back",
+    "wound": "does not come back"
+  },
+  "steps": [
+    {
+      "id": "rain",
+      "register": "environmental",
+      "factor": "Rain and humid air",
+      "impact": "Erosion; swelling and shrinking",
+      "side": "weather",
+      "histories": [
+        "1954",
+        "1991 to 2015",
+        "November 2018"
+      ]
+    },
+    {
+      "id": "war",
+      "register": "political",
+      "factor": "War",
+      "impact": "Cracking; tilt",
+      "side": "wound",
+      "histories": [
+        "1990 to 91"
+      ]
+    },
+    {
+      "id": "negligence",
+      "register": "political",
+      "factor": "State negligence",
+      "impact": "Cracking",
+      "side": "wound",
+      "runs_through": [
+        "rain",
+        "war"
+      ],
+      "histories": [
+        "1957",
+        "1976",
+        "1991 to 2015",
+        "November 2018"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "_source": "Miro board, frame Workflow v.3, the connecting lines as read 9 Dec 2026 17:20. Salt removed. Shown on the page by lighting, not drawn.",
+  "history_to_register": [
+    [
+      "1954",
+      "Rain"
+    ],
+    [
+      "1957",
+      "State negligence"
+    ],
+    [
+      "1976",
+      "State negligence"
+    ],
+    [
+      "1990 to 91",
+      "War"
+    ],
+    [
+      "1991 to 2015",
+      "State negligence"
+    ],
+    [
+      "1991 to 2015",
+      "Rain"
+    ],
+    [
+      "November 2018",
+      "Rain"
+    ],
+    [
+      "November 2018",
+      "State negligence"
+    ]
+  ],
+  "register_to_impact": [
+    [
+      "Rain",
+      "Erosion"
+    ],
+    [
+      "Humid air",
+      "Swelling and shrinking"
+    ],
+    [
+      "Heat",
+      "Thermal cracking"
+    ],
+    [
+      "Dust",
+      "Abrasion"
+    ],
+    [
+      "War",
+      "Cracking"
+    ],
+    [
+      "War",
+      "Tilt"
+    ],
+    [
+      "State negligence",
+      "Cracking"
+    ]
+  ],
+  "impact_to_sensor": [
+    [
+      "Erosion",
+      "Moisture sensor, face down"
+    ],
+    [
+      "Swelling and shrinking",
+      "Moisture sensor, open face"
+    ],
+    [
+      "Thermal cracking",
+      "DS18B20 heat probe"
+    ],
+    [
+      "Abrasion",
+      "Piezo disc"
+    ],
+    [
+      "Cracking",
+      "Hall sensor and magnet"
+    ],
+    [
+      "Tilt",
+      "GY-9250 accelerometer"
+    ]
+  ],
+  "prosthetic_to_narrative": [
+    [
+      "Fragment",
+      "Condition"
+    ],
+    [
+      "Fragment",
+      "Histories"
+    ],
+    [
+      "Fragment",
+      "Register"
+    ],
+    [
+      "Structure",
+      "Impact"
+    ],
+    [
+      "Contact module",
+      "Sensors"
+    ],
+    [
+      "Processing module",
+      "Sensors"
+    ],
+    [
+      "Processing module",
+      "Report I: web interface"
+    ],
+    [
+      "Projection module",
+      "Report II: autographic visualization"
+    ],
+    [
+      "Cultural register",
+      "Report II: autographic visualization"
+    ]
+  ],
+  "prosthetic_chain": [
+    "Fragment",
+    "Structure",
+    "Contact module",
+    "Processing module",
+    "Projection module"
+  ],
+  "inside_fragment": [
+    "Historic documents and photographs",
+    "Depth estimated from photographs",
+    "Rhino / Grasshopper model",
+    "Stand-in fragment"
+  ],
+  "no_history_in_miro": [
+    "Heat",
+    "Dust",
+    "Humid air"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "_status": "Memoir section, drafted 9 Dec 2026 from Khaled's 17:36 and 17:37 messages. Narrative side: text and media. Prosthetic side: an animation of the projection (Khaled, 17:37), with the data beside it.",
+  "narrative_steps": [
+    {
+      "step": 1,
+      "title": "The wall writes",
+      "text": "Argument: the wall writes",
+      "sources": [
+        "Offenhuber 2023, ch. 5",
+        "Labid, Mu'allaqa, v. 8"
+      ],
+      "media": "to source: Labid verse in Arabic, set as text"
+    },
+    {
+      "step": 2,
+      "title": "The time it is written in",
+      "text": "Argument: the time it is written in",
+      "sources": [
+        "Alsaffar 2023",
+        "Evans-Pritchard, via Alsaffar"
+      ],
+      "media": "to source"
+    },
+    {
+      "step": 3,
+      "title": "Precedent",
+      "text": "Precedent: mischer'traxler, The Idea of a Tree",
+      "sources": [
+        "mischer'traxler, The Idea of a Tree, since 2008"
+      ],
+      "media": "to source: Recorder One and one of its objects (their images, permission needed)"
+    },
+    {
+      "step": 4,
+      "title": "The projection",
+      "text": "What happens at the building: the projection",
+      "media": "the three projection graphics, media/4-memoir 02 to 04"
+    },
+    {
+      "step": 5,
+      "title": "Two readers",
+      "text": "Two readers, one public record",
+      "media": "none"
+    },
+    {
+      "step": 6,
+      "title": "Reading to light",
+      "text": "How it is computed: reading to light",
+      "media": "recorded run from the processing module, requested from PC"
+    },
+    {
+      "step": 7,
+      "title": "Reading to web",
+      "text": "How it is computed: reading to web",
+      "media": "the same run, as the platform would show it"
+    }
+  ],
+  "prosthetic_animation": [
+    {
+      "state": "rest",
+      "lights": "all off",
+      "model": "projection module and the surface beside the fragment"
+    },
+    {
+      "state": "rain",
+      "lights": "rain graphic appears as the face takes in water, fades as the wall dries over the following days",
+      "connects_to": "Rain to Erosion; capacitive moisture; contact module A"
+    },
+    {
+      "state": "heat",
+      "lights": "heat graphic rises as the face warms, fades as it cools",
+      "connects_to": "Heat to Thermal cracking; heat probe"
+    },
+    {
+      "state": "dust",
+      "lights": "dust graphic appears as grains strike, fades when they stop",
+      "connects_to": "Dust to Abrasion; piezo disc"
+    },
+    {
+      "state": "not shown in light",
+      "lights": "none",
+      "data": "crack and tilt go to the platform only",
+      "connects_to": "War and negligence to Cracking and Tilt"
+    }
+  ],
+  "audiences": {
+    "projection": "passers-by, on site",
+    "platform": "researchers, conservators, preservationists, remote",
+    "both": "public"
+  },
+  "open": [
+    "R: animate the processing box lighting and the projection modules casting, from the model as it stands"
+  ],
+  "all_sections_rule": "Khaled, 9 Dec 17:37: the model part of the prosthetic side is animated in every section, not only Memoir.",
+  "rule": "Khaled, 9 Dec 17:53: nothing specific to the bench build goes in the section (lights off when change stops, handling lockout, commands, line rate). The script behaviour stands.",
+  "data_on_page": {
+    "decided": "Khaled, 9 Dec 18:00",
+    "live": "when the device is connected, the page shows its readings live",
+    "off": "when the device is off, the page replays the last record as graphics",
+    "line_format": "moistA, moistB, heat_C, noise, peak | L_moist, L_heat, L_dust, SENS, state; one line every 0.5 s at 115200",
+    "replay_label": "the page states when the record being replayed was taken",
+    "new_recording": "a button, 'Start new recording'",
+    "flow": [
+      "page shows the last record with its date",
+      "press Start new recording",
+      "page gives calibration directions, step by step",
+      "the person calibrates",
+      "sensing and recording start",
+      "the model animates with the live readings, as it does on replay"
+    ],
+    "decided_2": "Khaled, 9 Dec 18:03",
+    "buttons": [
+      "Start new recording",
+      "Calibrate"
+    ],
+    "storage": "Khaled, 18:10: data lives in the page."
+  },
+  "model_does": "Khaled, 9 Dec 18:10: both light. The processing box illuminates (shown in the animation only, never mentioned in text), and the projection modules project the graphics onto the wall.",
+  "model_as_read": {
+    "read": "9 Dec, read-only, Rhino layer 04 Prosthetic",
+    "wall_face": "the fragment's face is the plane the contact module touches",
+    "light_boxes": "three light boxes (Moisture, Heat, Dust) on the wall side of the mast, about 1.1 to 1.4 m above the contact module, 26 to 40 cm from the wall",
+    "plates": "three plates around a light tube on the outer side of the mast, about 0.4 to 0.9 m above the contact module; two face back toward the wall at an angle, one faces away from it",
+    "to_confirm_with_R": "which of the two is the projection module as designed, and where its light lands"
+  },
+  "graphics": {
+    "source": "Khaled's file, 9 Dec 18:10",
+    "files": [
+      "media/4-memoir/01 Memoir - Projection graphics - moisture heat dust.pdf",
+      "media/4-memoir/02 Memoir - Projection graphic - moisture.png",
+      "media/4-memoir/03 Memoir - Projection graphic - heat.png",
+      "media/4-memoir/04 Memoir - Projection graphic - dust.png"
+    ],
+    "note": "the animation casts these three graphics; vectors are in the PDF"
+  },
+  "projection_lands_on": "the fragment (Khaled, 9 Dec 18:17)"
+}

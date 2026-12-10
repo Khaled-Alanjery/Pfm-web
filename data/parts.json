@@ -1,0 +1,608 @@
+{
+ "modules": [
+  {
+   "name": "Contact module",
+   "line": "Press the sensors onto the fragment's face.",
+   "groups": [
+    "1A Contact module, primary",
+    "1B Contact module, tilt",
+    "1C Contact module, crack"
+   ]
+  },
+  {
+   "name": "Processing module",
+   "line": "Turn every reading into light and into record.",
+   "groups": [
+    "2 Processing module"
+   ]
+  },
+  {
+   "name": "Projection module",
+   "line": "Cast what the wall lives through onto the fragment.",
+   "groups": [
+    "3 Projection module"
+   ]
+  },
+  {
+   "name": "Structure",
+   "line": "Stands beside the wall and fixes nothing into it.",
+   "groups": [
+    "4.1 Mast",
+    "4.2 Leg 1",
+    "4.2 Leg 2",
+    "4.2 Leg 3",
+    "4.2 Leg 4",
+    "4.3 Arms",
+    "4.4 Stay and fin 1",
+    "4.4 Stay and fin 2",
+    "4.4 Stay and fin 3",
+    "4.4 Stay and fin 4",
+    "4.5 Parasol, hub and rack",
+    "4.5 Parasol, slice 1",
+    "4.5 Parasol, slice 2",
+    "4.5 Parasol, slice 3",
+    "4.5 Parasol, slice 4",
+    "4.5 Parasol, slice 5",
+    "4.5 Parasol, slice 6",
+    "4.5 Parasol, slice 7",
+    "4.5 Parasol, slice 8"
+   ]
+  }
+ ],
+ "data_path": [
+  "Fragment",
+  "Contact module",
+  "Processing module",
+  [
+   "Projection module: light on the fragment, for passers-by",
+   "Reporting platform: the record, for researchers"
+  ]
+ ],
+ "groups": {
+  "1A Contact module, primary": {
+   "kind": "electronic",
+   "what": "The module that presses on the face of the fragment.",
+   "does": "Holds the sensors against the earth so the wall is read through its own surface.",
+   "parts": [
+    "Base",
+    "Moisture sensor A",
+    "Moisture sensor B",
+    "Heat probe",
+    "Grains disc",
+    "Spider legs",
+    "Wire pipe"
+   ],
+   "assembly": [
+    "The base sits in the spider.",
+    "The spider hangs from the wrist at the end of arm 1.",
+    "The arm's press screw and spring push the base onto the wall face.",
+    "Wires leave through the wire pipe and run back along the arm to the mast."
+   ],
+   "data": [
+    {
+     "sensor": "Moisture sensor A",
+     "sensor_type": "moisture",
+     "reads": "Water reaching the face, within a few millimetres of the blade.",
+     "signal": "A count that falls as the earth gets wetter.",
+     "goes_to": "Processing module",
+     "becomes": [
+      "Moisture light",
+      "Record: each wetting, and the days it takes to dry"
+     ]
+    },
+    {
+     "sensor": "Moisture sensor B",
+     "sensor_type": "moisture",
+     "reads": "The same, on a face the module does not cover.",
+     "signal": "A count that falls as the earth gets wetter.",
+     "goes_to": "Processing module",
+     "becomes": [
+      "Moisture light",
+      "Record: what the module's cover changes"
+     ]
+    },
+    {
+     "sensor": "Heat probe",
+     "sensor_type": "heat",
+     "reads": "The temperature of the face itself.",
+     "signal": "Degrees Celsius.",
+     "goes_to": "Processing module",
+     "becomes": [
+      "Heat light",
+      "Record: temperature through the day"
+     ]
+    },
+    {
+     "sensor": "Grains disc",
+     "sensor_type": "dust",
+     "reads": "Single grains striking the face.",
+     "signal": "A short spike for each strike.",
+     "goes_to": "Processing module",
+     "becomes": [
+      "Dust light",
+      "Record: strikes per minute"
+     ]
+    }
+   ]
+  },
+  "1B Contact module, tilt": {
+   "kind": "electronic",
+   "what": "A small module fixed rigidly to the fragment.",
+   "does": "Feels the lean of the wall.",
+   "parts": [
+    "Module",
+    "Sensor board",
+    "Backing",
+    "Dock"
+   ],
+   "assembly": [
+    "The sensor board sits in the module on its backing.",
+    "The module docks on the wrist at the end of arm 3.",
+    "The mount is rigid: the module moves only if the wall moves."
+   ],
+   "data": [
+    {
+     "sensor": "Accelerometer",
+     "sensor_type": "accelerometer",
+     "reads": "The angle of the fragment against gravity.",
+     "signal": "Degrees of lean.",
+     "goes_to": "Processing module",
+     "becomes": [
+      "Record: lean over time"
+     ]
+    }
+   ]
+  },
+  "1C Contact module, crack": {
+   "kind": "electronic",
+   "what": "Two seats set on either side of a crack.",
+   "does": "Feels the crack open and close.",
+   "parts": [
+    "Seat H, with the Hall sensor",
+    "Seat M, with the magnet",
+    "Key",
+    "Yoke"
+   ],
+   "assembly": [
+    "One seat goes on each side of the crack.",
+    "The key sets the gap between them, then comes out.",
+    "The yoke carries the pair from the wrist at the end of arm 2."
+   ],
+   "data": [
+    {
+     "sensor": "Hall sensor and magnet",
+     "sensor_type": "hall",
+     "reads": "The distance between the sensor and the magnet across the crack.",
+     "signal": "A count that changes as the crack opens.",
+     "goes_to": "Processing module",
+     "becomes": [
+      "Record: crack width after each cycle, flat or climbing"
+     ]
+    }
+   ]
+  },
+  "2 Processing module": {
+   "kind": "electronic",
+   "what": "The body on the mast that holds the boards.",
+   "does": "Takes every reading, learns the wall at rest, and turns change into light and into record.",
+   "parts": [
+    "Verse plates",
+    "Rings",
+    "Centre tube with frosted tubes and light strips",
+    "Board carrier with three boards",
+    "Spine block",
+    "Support tubes",
+    "Collars",
+    "Cables",
+    "Cord anchor"
+   ],
+   "assembly": [
+    "The collars clamp the support tubes to the mast.",
+    "The spine block and board carrier sit on the support tubes.",
+    "The centre tube stands between the rings.",
+    "The verse plates close around the rings.",
+    "Cables from the contact modules enter from below; cables to the projection module leave from above."
+   ],
+   "data": [
+    {
+     "sensor": "Boards",
+     "sensor_type": null,
+     "reads": "Moisture, heat, grains, crack and lean, from the contact modules.",
+     "signal": "Each reading is compared with the wall at rest.",
+     "goes_to": "Projection module, and the reporting platform",
+     "becomes": [
+      "Report II: light, brighter the further the wall is from rest",
+      "Report I: every reading kept, unaltered"
+     ]
+    }
+   ]
+  },
+  "3 Projection module": {
+   "kind": "electronic",
+   "what": "A light strip on the mast with three bays.",
+   "does": "Casts a graphic onto the fragment for each thing the wall is living through.",
+   "parts": [
+    "Light strip with collars",
+    "Bracket, three bays",
+    "Light box, one per bay",
+    "Rods",
+    "Shadow square, one per bay"
+   ],
+   "assembly": [
+    "The collars clamp the light strip to the mast.",
+    "Each bay's bracket hangs on the strip.",
+    "A light box sits in each bracket.",
+    "Rods hold a shadow square in front of each light box."
+   ],
+   "data": [
+    {
+     "sensor": "Moisture bay",
+     "sensor_type": "light",
+     "reads": "The moisture reading, from the processing module.",
+     "signal": "Brightness.",
+     "goes_to": "The fragment",
+     "becomes": [
+      "بَلَل (balal), wetness"
+     ]
+    },
+    {
+     "sensor": "Heat bay",
+     "sensor_type": "light",
+     "reads": "The heat reading, from the processing module.",
+     "signal": "Brightness.",
+     "goes_to": "The fragment",
+     "becomes": [
+      "قَيْظ (qayz), the heat of high summer"
+     ]
+    },
+    {
+     "sensor": "Dust bay",
+     "sensor_type": "light",
+     "reads": "The grains reading, from the processing module.",
+     "signal": "Brightness.",
+     "goes_to": "The fragment",
+     "becomes": [
+      "غُبار (ghubar), dust"
+     ]
+    }
+   ]
+  },
+  "4.1 Mast": {
+   "kind": "structure",
+   "what": "Two tubes, one inside the other, with rosettes along the length.",
+   "does": "Carries everything. Stands beside the wall and fixes nothing into it.",
+   "parts": [
+    "Outer tube",
+    "Inner tube",
+    "Rosettes",
+    "Pins"
+   ],
+   "assembly": [
+    "The inner tube slides in the outer tube and is pinned at the height needed.",
+    "Rosettes ring the mast at each station.",
+    "Arms, stays, legs and modules lock into the rosettes with wedges."
+   ]
+  },
+  "4.2 Leg 1": {
+   "kind": "structure",
+   "what": "A sleeve and a sliding leg with a screw foot.",
+   "does": "Stands the mast on the ground and levels it on uneven ground.",
+   "parts": [
+    "Leg sleeve",
+    "Leg",
+    "Foot: screw and pad",
+    "Pins and bolts"
+   ],
+   "assembly": [
+    "The sleeve locks into the lowest rosette.",
+    "The leg slides in the sleeve and is pinned in steps.",
+    "The screw foot takes up the last of the height."
+   ]
+  },
+  "4.2 Leg 2": {
+   "kind": "structure",
+   "what": "A sleeve and a sliding leg with a screw foot.",
+   "does": "Stands the mast on the ground and levels it on uneven ground.",
+   "parts": [
+    "Leg sleeve",
+    "Leg",
+    "Foot: screw and pad",
+    "Pins and bolts"
+   ],
+   "assembly": [
+    "The sleeve locks into the lowest rosette.",
+    "The leg slides in the sleeve and is pinned in steps.",
+    "The screw foot takes up the last of the height."
+   ]
+  },
+  "4.2 Leg 3": {
+   "kind": "structure",
+   "what": "A sleeve and a sliding leg with a screw foot.",
+   "does": "Stands the mast on the ground and levels it on uneven ground.",
+   "parts": [
+    "Leg sleeve",
+    "Leg",
+    "Foot: screw and pad",
+    "Pins and bolts"
+   ],
+   "assembly": [
+    "The sleeve locks into the lowest rosette.",
+    "The leg slides in the sleeve and is pinned in steps.",
+    "The screw foot takes up the last of the height."
+   ]
+  },
+  "4.2 Leg 4": {
+   "kind": "structure",
+   "what": "A sleeve and a sliding leg with a screw foot.",
+   "does": "Stands the mast on the ground and levels it on uneven ground.",
+   "parts": [
+    "Leg sleeve",
+    "Leg",
+    "Foot: screw and pad",
+    "Pins and bolts"
+   ],
+   "assembly": [
+    "The sleeve locks into the lowest rosette.",
+    "The leg slides in the sleeve and is pinned in steps.",
+    "The screw foot takes up the last of the height."
+   ]
+  },
+  "4.3 Arms": {
+   "kind": "structure",
+   "what": "Three arms, one for each contact module.",
+   "does": "Reach from the mast to the wall and press the modules onto its face.",
+   "parts": [
+    "Station on the mast",
+    "Arm, sideways",
+    "Turn frame",
+    "Tube, up and down",
+    "Reach tube",
+    "Press: screw, spring and tip",
+    "Wrist"
+   ],
+   "assembly": [
+    "The station locks into a rosette with a wedge and slides along the mast in steps.",
+    "The arm extends sideways in steps.",
+    "The turn frame swings left and right in 15 degree steps.",
+    "The tube tilts up and down in 15 degree steps.",
+    "The reach tube extends to the wall in steps.",
+    "The press screw and spring hold the module against the face.",
+    "The wrist lets the module lie flat on the wall."
+   ]
+  },
+  "4.4 Stay and fin 1": {
+   "kind": "structure",
+   "what": "A wire stay with a fin, from the mast to a leg.",
+   "does": "Braces the mast.",
+   "parts": [
+    "Stay",
+    "Fork, eye and pin",
+    "Turnbuckle",
+    "Fin"
+   ],
+   "assembly": [
+    "The fork and pin hook the stay to a lug on the mast node.",
+    "The lower end pins to the leg.",
+    "The turnbuckle tightens it.",
+    "The fin keys onto the mast between two collars and is wedged."
+   ]
+  },
+  "4.4 Stay and fin 2": {
+   "kind": "structure",
+   "what": "A wire stay with a fin, from the mast to a leg.",
+   "does": "Braces the mast.",
+   "parts": [
+    "Stay",
+    "Fork, eye and pin",
+    "Turnbuckle",
+    "Fin"
+   ],
+   "assembly": [
+    "The fork and pin hook the stay to a lug on the mast node.",
+    "The lower end pins to the leg.",
+    "The turnbuckle tightens it.",
+    "The fin keys onto the mast between two collars and is wedged."
+   ]
+  },
+  "4.4 Stay and fin 3": {
+   "kind": "structure",
+   "what": "A wire stay with a fin, from the mast to a leg.",
+   "does": "Braces the mast.",
+   "parts": [
+    "Stay",
+    "Fork, eye and pin",
+    "Turnbuckle",
+    "Fin"
+   ],
+   "assembly": [
+    "The fork and pin hook the stay to a lug on the mast node.",
+    "The lower end pins to the leg.",
+    "The turnbuckle tightens it.",
+    "The fin keys onto the mast between two collars and is wedged."
+   ]
+  },
+  "4.4 Stay and fin 4": {
+   "kind": "structure",
+   "what": "A wire stay with a fin, from the mast to a leg.",
+   "does": "Braces the mast.",
+   "parts": [
+    "Stay",
+    "Fork, eye and pin",
+    "Turnbuckle",
+    "Fin"
+   ],
+   "assembly": [
+    "The fork and pin hook the stay to a lug on the mast node.",
+    "The lower end pins to the leg.",
+    "The turnbuckle tightens it.",
+    "The fin keys onto the mast between two collars and is wedged."
+   ]
+  },
+  "4.5 Parasol, hub and rack": {
+   "kind": "structure",
+   "what": "An eight-sided crown at the top of the mast, with a rack below it.",
+   "does": "Carries the eight slices of the parasol and sets how far each opens.",
+   "parts": [
+    "Crown hub with eight forks",
+    "Rack plates"
+   ],
+   "assembly": [
+    "The hub sits on the head of the mast.",
+    "Each fork takes one rib.",
+    "Each rib's strut steps along its own rack plate."
+   ]
+  },
+  "4.5 Parasol, slice 1": {
+   "kind": "structure",
+   "what": "One of eight slices of the parasol.",
+   "does": "Opens and folds on its own, so the parasol can be a full circle, a half circle, or cut back where the wall stands.",
+   "parts": [
+    "Rib",
+    "Strut",
+    "Wings",
+    "Cloth",
+    "Corner plates",
+    "Edge cables"
+   ],
+   "assembly": [
+    "The rib pins into its fork on the hub.",
+    "The strut pins to the rib and steps along the rack to open or fold the slice.",
+    "The cloth clamps in the corner plates and is pulled tight from the rib tip.",
+    "Edge cables run between the corners."
+   ]
+  },
+  "4.5 Parasol, slice 2": {
+   "kind": "structure",
+   "what": "One of eight slices of the parasol.",
+   "does": "Opens and folds on its own, so the parasol can be a full circle, a half circle, or cut back where the wall stands.",
+   "parts": [
+    "Rib",
+    "Strut",
+    "Wings",
+    "Cloth",
+    "Corner plates",
+    "Edge cables"
+   ],
+   "assembly": [
+    "The rib pins into its fork on the hub.",
+    "The strut pins to the rib and steps along the rack to open or fold the slice.",
+    "The cloth clamps in the corner plates and is pulled tight from the rib tip.",
+    "Edge cables run between the corners."
+   ]
+  },
+  "4.5 Parasol, slice 3": {
+   "kind": "structure",
+   "what": "One of eight slices of the parasol.",
+   "does": "Opens and folds on its own, so the parasol can be a full circle, a half circle, or cut back where the wall stands.",
+   "parts": [
+    "Rib",
+    "Strut",
+    "Wings",
+    "Cloth",
+    "Corner plates",
+    "Edge cables"
+   ],
+   "assembly": [
+    "The rib pins into its fork on the hub.",
+    "The strut pins to the rib and steps along the rack to open or fold the slice.",
+    "The cloth clamps in the corner plates and is pulled tight from the rib tip.",
+    "Edge cables run between the corners."
+   ]
+  },
+  "4.5 Parasol, slice 4": {
+   "kind": "structure",
+   "what": "One of eight slices of the parasol.",
+   "does": "Opens and folds on its own, so the parasol can be a full circle, a half circle, or cut back where the wall stands.",
+   "parts": [
+    "Rib",
+    "Strut",
+    "Wings",
+    "Cloth",
+    "Corner plates",
+    "Edge cables"
+   ],
+   "assembly": [
+    "The rib pins into its fork on the hub.",
+    "The strut pins to the rib and steps along the rack to open or fold the slice.",
+    "The cloth clamps in the corner plates and is pulled tight from the rib tip.",
+    "Edge cables run between the corners."
+   ]
+  },
+  "4.5 Parasol, slice 5": {
+   "kind": "structure",
+   "what": "One of eight slices of the parasol.",
+   "does": "Opens and folds on its own, so the parasol can be a full circle, a half circle, or cut back where the wall stands.",
+   "parts": [
+    "Rib",
+    "Strut",
+    "Wings",
+    "Cloth",
+    "Corner plates",
+    "Edge cables"
+   ],
+   "assembly": [
+    "The rib pins into its fork on the hub.",
+    "The strut pins to the rib and steps along the rack to open or fold the slice.",
+    "The cloth clamps in the corner plates and is pulled tight from the rib tip.",
+    "Edge cables run between the corners."
+   ]
+  },
+  "4.5 Parasol, slice 6": {
+   "kind": "structure",
+   "what": "One of eight slices of the parasol.",
+   "does": "Opens and folds on its own, so the parasol can be a full circle, a half circle, or cut back where the wall stands.",
+   "parts": [
+    "Rib",
+    "Strut",
+    "Wings",
+    "Cloth",
+    "Corner plates",
+    "Edge cables"
+   ],
+   "assembly": [
+    "The rib pins into its fork on the hub.",
+    "The strut pins to the rib and steps along the rack to open or fold the slice.",
+    "The cloth clamps in the corner plates and is pulled tight from the rib tip.",
+    "Edge cables run between the corners."
+   ]
+  },
+  "4.5 Parasol, slice 7": {
+   "kind": "structure",
+   "what": "One of eight slices of the parasol.",
+   "does": "Opens and folds on its own, so the parasol can be a full circle, a half circle, or cut back where the wall stands.",
+   "parts": [
+    "Rib",
+    "Strut",
+    "Wings",
+    "Cloth",
+    "Corner plates",
+    "Edge cables"
+   ],
+   "assembly": [
+    "The rib pins into its fork on the hub.",
+    "The strut pins to the rib and steps along the rack to open or fold the slice.",
+    "The cloth clamps in the corner plates and is pulled tight from the rib tip.",
+    "Edge cables run between the corners."
+   ]
+  },
+  "4.5 Parasol, slice 8": {
+   "kind": "structure",
+   "what": "One of eight slices of the parasol.",
+   "does": "Opens and folds on its own, so the parasol can be a full circle, a half circle, or cut back where the wall stands.",
+   "parts": [
+    "Rib",
+    "Strut",
+    "Wings",
+    "Cloth",
+    "Corner plates",
+    "Edge cables"
+   ],
+   "assembly": [
+    "The rib pins into its fork on the hub.",
+    "The strut pins to the rib and steps along the rack to open or fold the slice.",
+    "The cloth clamps in the corner plates and is pulled tight from the rib tip.",
+    "Edge cables run between the corners."
+   ]
+  }
+ }
+}

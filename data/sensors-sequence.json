@@ -1,0 +1,71 @@
+{
+  "_status": "Sensors section, Khaled 9 Dec 17:18. Every entry is a sensor; the method it serves is named beside it. Order follows the timeline through the Miro connections; a part with no link in a section is skipped. Each warfare image is paired with a conservation image. The model highlights and zooms in on each sensor, or on where its method takes place in the project.",
+  "steps": [
+    {
+      "sensor": "Image sensor (camera)",
+      "method": "Photogrammetry and depth from photographs; aerial and satellite photography",
+      "where_in_project": "Inside the Fragment: historic documents and photographs, depth estimated from them, the Rhino model of the fragment. Model highlights the fragment and the site model made from the images.",
+      "timeline": "The photographs themselves, about 1927 to 2020",
+      "warfare": [
+        "13",
+        "14",
+        "25",
+        "26"
+      ],
+      "conservation": [
+        "27",
+        "media/aerial (the Diwan from above)",
+        "media/mde (depth from the photographs)"
+      ]
+    },
+    {
+      "sensor": "Capacitive moisture sensor (two)",
+      "method": "Capacitance in the face of the wall",
+      "where_in_project": "Contact module A",
+      "timeline": "1954 rain; 1991 to 2015; November 2018",
+      "via": "Rain > Erosion; Humid air > Swelling and shrinking",
+      "warfare": [],
+      "conservation": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "16",
+        "17",
+        "18",
+        "21"
+      ]
+    },
+    {
+      "sensor": "Hall sensor and magnet",
+      "method": "Distance across a crack",
+      "where_in_project": "Contact module C. Designed, not live",
+      "timeline": "1990 to 91 war; state negligence",
+      "via": "War > Cracking; State negligence > Cracking",
+      "warfare": [],
+      "conservation": [
+        "28"
+      ]
+    },
+    {
+      "sensor": "Accelerometer (GY-9250)",
+      "method": "Tilt",
+      "where_in_project": "Contact module B. Designed, not live",
+      "timeline": "1990 to 91 war",
+      "via": "War > Tilt",
+      "warfare": [
+        "10"
+      ],
+      "conservation": [
+        "29"
+      ]
+    }
+  ],
+  "not_used": {
+    "laser": "Removed from Sensors (Khaled, 9 Dec 17:31). Images 11, 12, 22, 23, 24 stay in media/3-sensors, unused.",
+    "heat probe and piezo disc": "Dropped from the Sensors section (Khaled, 9 Dec 18:17). Their images stay in media/3-sensors, unused."
+  }
+}

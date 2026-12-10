@@ -1,0 +1,13 @@
+run 2026-12-05T18:25:33
+machine macOS-27.2.1-arm64-arm-64bit
+torch 2.8.0, device mps
+model Depth Pro, checkpoint depth_pro.pt
+mesh long side capped at 1536; open faces at depth jumps over 5% of range
+
+01-khazal-era-desert-bw: photo 750 x 670; mesh 750 x 670 = 502500 points, 996129 triangles; focal 899 px (estimated by the model); depth 1.45 to 16.92 m (estimated)
+02-museum-1958-morath-cropped: photo 3210 x 2360; mesh 1536 x 1129 = 1734144 points, 3451612 triangles; focal 3300 px (estimated by the model); depth 0.92 to 10.35 m (estimated)
+03-museum-from-above-vw: photo 2752 x 2752; mesh 1536 x 1536 = 2359296 points, 4705251 triangles; focal 3186 px (estimated by the model); depth 4.58 to 25.77 m (estimated)
+04-museum-front-datsun: photo 3669 x 2752; mesh 1536 x 1152 = 1769472 points, 3510420 triangles; focal 6158 px (estimated by the model); depth 1.80 to 19.31 m (estimated)
+05-ruin-from-the-sand-zaman-2012: photo 612 x 612; mesh 612 x 612 = 374544 points, 734078 triangles; focal 672 px (estimated by the model); depth 1.77 to 130.84 m (estimated)
+06-ruin-courtyard-zaman-2012: photo 612 x 612; mesh 612 x 612 = 374544 points, 739673 triangles; focal 766 px (estimated by the model); depth 2.86 to 30.58 m (estimated)
+07-ruin-tower-closeup-zaman-2012: photo 612 x 612; mesh 612 x 612 = 374544 points, 738969 triangles; focal 711 px (estimated by the model); depth 2.02 to 10000.00 m (estimated)

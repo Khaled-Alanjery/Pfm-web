@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prosthesis for Memoir</title>
+<style>
+/* Every number below is read from PFM-EEP-Presentation.ai (artboard 1, 1920 x 1080 px) unless noted. */
+:root {
+  --paper: #DFE0DE;      /* Background layer of artboard 1, read 8 Dec 23:13 from Illustrator's unsaved working copy (was #E5E5DF; artboard 2 still is) */
+  --ink: #2D2D2D;        /* text colour */
+  --black: #000000;      /* Content - L1, the black zone */
+  --green-a: #009900;    /* Content - L2, the caption card (the only green in the file) */
+  --green-b: #009900;    /* second green not in the file yet; set it here */
+  --margin: 28.35px;     /* Margins layer */
+  --font: Didot, "Bodoni 72", "Bodoni MT", "Didot LT STD", serif;  /* Didot is on your Mac; other machines fall back */
+}
+/* full bleed. The artboard is scaled to the full width of the window, the page colour runs to every edge, and the text strips reach the top and bottom of the window. */
+html,body { margin:0; height:100%; background:var(--paper); overflow:hidden; }
+#stage { position:absolute; left:0; top:0; width:1920px; height:1080px; background:var(--paper); transform-origin:0 0; overflow:visible; font-family:var(--font); color:var(--ink); }
+/* the two strips where the text is visible: above and below the black zone */
+.strip { position:absolute; left:0; width:1920px; height:277.8px; overflow:hidden; }
+#top { top:0; }
+#bottom { top:802.2px; }
+/* Character panel, Didot Regular, 50 pt, leading 60 pt, tracking -50 (= -0.05 em), kerning Auto, left aligned */
+.roll { position:absolute; left:28.4px; top:0; width:1863.3px; font-size:50px; line-height:60px; letter-spacing:-0.05em; font-kerning:auto; text-align:left; font-weight:400; will-change:transform; }
+.roll p { margin:0 0 60px; }
+/* no black box at the start or the end; the zone is empty until an image slides in */
+#zone { position:absolute; left:28.3px; top:277.8px; width:1863.4px; height:524.4px; background:none; }
+/* each image is as wide as the black zone (1863.4 px), keeps its full height, and slides up through the zone from bottom to top */
+#zone { overflow:hidden; }
+#strip { position:absolute; left:0; top:0; width:1863.4px; will-change:transform; }
+#strip img { display:block; width:1863.4px; image-rendering:pixelated; }
+/* green tab exactly as in the Illustrator file: 110.8 x 454.2 px at x 1749.9, y 314.3 on the artboard */
+#card { position:absolute; left:1721.6px; top:36.5px; width:110.8px; height:454.2px; background:var(--green-a); box-sizing:border-box; padding:6.1px 5.7px; font-size:12px; line-height:14.4px; letter-spacing:-0.05em; /* refs: Didot 12 pt, tracking -50, as in the file */ opacity:0; transition:opacity 0.8s linear; /* the green fades in at first and fades out at the end; 0.8 s is provisional */ }
+#card b { font-weight:normal; display:block; margin-bottom:14.4px; }
+#card i { font-style:normal; display:block; margin-bottom:14.4px; }
+#depth { z-index:2; }
+/* the date of each photograph, in the Didot and size of the intro text (50 px on the 1920 artboard, tracking -50), at the side margin and half-way up the window.
+   Colour: only our black and our cream. The first date is our black on the daylight photograph and turns to our cream as the picture inverts to dark;
+   the second starts our cream on the dark close view and turns to our black as the view pulls back and fades onto the cream page. (A difference blend was tried first and was too faint on mid tones.) */
+.mde-date { position:fixed; top:50%; transform:translateY(-50%); z-index:2; font-family:var(--font); font-weight:400; font-size:calc(50 / 1920 * 100vw); line-height:1.2; letter-spacing:-0.05em; color:#2D2D2D; opacity:0; pointer-events:none; white-space:nowrap; }
+#date1 { left:calc(28.4 / 1920 * 100vw); }
+#date2 { left:calc(28.4 / 1920 * 100vw); }   /* "move 2012 to match the older dates": same place as the first date (it was at the right margin) */
+/* workflow compacted into the bottom half of the artboard (y 540 to 1051.65); lines 0.5 px; type and squares scaled with it (28 px, 14.2 px) */
+#end text { font-family:var(--font); font-size:28px; letter-spacing:-0.05em; fill:var(--ink); }
+/* the depth estimate is pulled up behind the last line of text, full bleed, then the view travels into it and through it */
+#depth { position:fixed; left:0; top:0; width:100vw; height:100vh; display:none; will-change:transform; }
+#hud { display:none; z-index:5; position:fixed; left:12px; bottom:10px; font:12px/1.4 -apple-system, Helvetica, Arial, sans-serif; color:#777; background:var(--paper); padding:2px 6px; }
+#hud kbd { border:1px solid #666; padding:0 4px; border-radius:3px; }
+</style>
+<link rel="stylesheet" href="css/workflow.css">
+</head>
+<body>
+<div id="stage" role="img" aria-label="Intro: the brief rolls upward past a strip of black and white images">
+  <div class="strip" id="top"><div class="roll" id="rollTop"><p>Human makes structure, and structure makes human. So when a structure is damaged, it can be given what a damaged body is given: a prosthetic. This project speculates an interpretive architectural sensing device. It gives a damaged earthen fragment a sense of touch, so it can feel the weather acting on it and write its own memoir, in data for the web and in light for whoever passes by.</p>
+<p><span data-cue="toe">The oldest prosthesis</span> we know of is a wooden toe, carved for a woman in ancient Egypt nearly three thousand years ago. <span data-cue="arfaja">In early Arabia</span>, 'Arfaja ibn As'ad lost his nose in battle and replaced it with one of silver; when the silver rotted, he made it of gold, the material his body could live with. <span data-cue="zahrawi">Al-Zahrawi, the great</span> surgeon of al-Andalus, carved artificial teeth from animal bone. <span data-cue="colomina">Beatriz Colomina</span> and Mark Wigley carry the idea into architecture: for them, every tool, ornament and building is a prosthesis that reshapes the body it serves. <span data-cue="woods">Lebbeus Woods</span> turned that prosthesis onto the wounded building itself. In besieged Sarajevo, he drew new structures fitted into the holes the war had torn, never hiding the damage and never restoring what had been there before.</p>
+<p>For most of their history, prostheses restored a shape. <span data-cue="hand">Today they can also sense</span>: a prosthetic hand can feel pressure and send it back to the body. Once a prosthesis senses, the body can record what is happening to it. <span data-cue="offenhuber">Dietmar Offenhuber</span> calls this autographic: a phenomenon that writes its own trace, so that the record and the event are the same thing. The idea is far older than its name. <span data-cue="labid">Fourteen centuries ago</span>, the poet Labid stood before the ruins of an abandoned camp and saw the torrents uncovering them like old writing whose pens keep renewing it. Weather was the pen and the ruin was the page.</p>
+<p><span data-cue="diwan">Diwan Khazaal, in Kuwait</span>, is that page today. Built of coral stone and mud brick around 1916, shelled in 1990 and 1991, then left exposed, it lost one of its towers in November 2018. The weather is still writing on it. Diwan Khazaal is the first fragment; the method is meant to extend to other damaged earthen buildings across West Asia.</p></div></div>
+  <div id="zone">
+    <div id="strip"></div>
+    <div id="card"><b id="cName"></b><i id="cSent"></i><span id="cSrc"></span></div>
+  </div>
+  <div id="wf" aria-label="Workflow"></div>
+  <div class="strip" id="bottom"><div class="roll" id="rollBottom" aria-hidden="true"><p>Human makes structure, and structure makes human. So when a structure is damaged, it can be given what a damaged body is given: a prosthetic. This project speculates an interpretive architectural sensing device. It gives a damaged earthen fragment a sense of touch, so it can feel the weather acting on it and write its own memoir, in data for the web and in light for whoever passes by.</p>
+<p><span data-cue="toe">The oldest prosthesis</span> we know of is a wooden toe, carved for a woman in ancient Egypt nearly three thousand years ago. <span data-cue="arfaja">In early Arabia</span>, 'Arfaja ibn As'ad lost his nose in battle and replaced it with one of silver; when the silver rotted, he made it of gold, the material his body could live with. <span data-cue="zahrawi">Al-Zahrawi, the great</span> surgeon of al-Andalus, carved artificial teeth from animal bone. <span data-cue="colomina">Beatriz Colomina</span> and Mark Wigley carry the idea into architecture: for them, every tool, ornament and building is a prosthesis that reshapes the body it serves. <span data-cue="woods">Lebbeus Woods</span> turned that prosthesis onto the wounded building itself. In besieged Sarajevo, he drew new structures fitted into the holes the war had torn, never hiding the damage and never restoring what had been there before.</p>
+<p>For most of their history, prostheses restored a shape. <span data-cue="hand">Today they can also sense</span>: a prosthetic hand can feel pressure and send it back to the body. Once a prosthesis senses, the body can record what is happening to it. <span data-cue="offenhuber">Dietmar Offenhuber</span> calls this autographic: a phenomenon that writes its own trace, so that the record and the event are the same thing. The idea is far older than its name. <span data-cue="labid">Fourteen centuries ago</span>, the poet Labid stood before the ruins of an abandoned camp and saw the torrents uncovering them like old writing whose pens keep renewing it. Weather was the pen and the ruin was the page.</p>
+<p><span data-cue="diwan">Diwan Khazaal, in Kuwait</span>, is that page today. Built of coral stone and mud brick around 1916, shelled in 1990 and 1991, then left exposed, it lost one of its towers in November 2018. The weather is still writing on it. Diwan Khazaal is the first fragment; the method is meant to extend to other damaged earthen buildings across West Asia.</p></div></div>
+</div>
+<canvas id="depth" aria-label="Depth estimate of Diwan Khazaal as a museum, shown as a cloud of points"></canvas>
+<div class="mde-date" id="date1"></div><div class="mde-date" id="date2"></div>
+<div id="hud"><kbd>space</kbd> play / pause · <kbd>R</kbd> restart · <kbd>←</kbd> <kbd>→</kbd> 5 s · <span id="clock"></span></div>
+<script src="js/depth-04.js"></script>
+<script src="js/depth-06.js"></script>
+<script src="js/content.js"></script>
+<script src="js/workflow.js"></script>
+<script src="data/memoir-record.js"></script>
+<script src="js/memoir.js"></script>
+<script>
+const IMAGES = [{"src": "media/0-intro/bitmaps/01-01-wooden-toe-cairo.png", "cue": "toe", "name": "Cairo toe", "sentence": "Wood and leather toe, 950 to 710 BC, found on the mummy of Tabaketenmut.", "source": "Egyptian Museum, Cairo. Photo: Jon Bodsworth", "h": 1328.1, "short": true, "id": "01-wooden-toe-cairo"}, {"src": "media/0-intro/bitmaps/02-01b-cartonnage-toe-british-museum.png", "cue": "toe", "name": "Greville Chester toe", "sentence": "The other Egyptian toe, made of cartonnage.", "source": "British Museum. Photo: CaptMondo, CC BY 2.5", "h": 1273.4, "short": false, "id": "01b-cartonnage-toe-british-museum"}, {"src": "media/0-intro/bitmaps/03-02c-arfaja-hadith-arabic-only.png", "cue": "arfaja", "name": "Hadith of 'Arfaja", "sentence": "He took a nose of silver; it began to smell; he was told to take one of gold.", "source": "Sunan Abi Dawud 4232", "h": 1048.5, "short": true, "id": "02c-arfaja-hadith-arabic-only"}, {"src": "media/0-intro/bitmaps/04-02-arfaja-sunan-abi-dawud-manuscript-page.png", "cue": "arfaja", "name": "Sunan Abi Dawud", "sentence": "Title page of a manuscript of the book that carries the hadith.", "source": "Public domain, Wikimedia Commons", "h": 2664.9, "short": false, "id": "02-arfaja-sunan-abi-dawud-manuscript-page"}, {"src": "media/0-intro/bitmaps/05-03c-zahrawi-dental-instruments-from-chirurgia.png", "cue": "zahrawi", "name": "Al-Zahrawi, tooth scrapers", "sentence": "From a Latin printing of his surgery, at the chapter on tooth pain.", "source": "Wellcome Collection, CC BY 4.0", "h": 2138.7, "short": true, "id": "03c-zahrawi-dental-instruments-from-chirurgia"}, {"src": "media/0-intro/bitmaps/06-03d-zahrawi-surgery-treatise-arabic-manuscript.png", "cue": "zahrawi", "name": "Al-Zahrawi, the thirtieth treatise", "sentence": "An Arabic manuscript page of the surgery, with an instrument drawn in.", "source": "Public domain, Wikimedia Commons", "h": 2541.0, "short": false, "id": "03d-zahrawi-surgery-treatise-arabic-manuscript"}, {"src": "media/0-intro/bitmaps/07-03-zahrawi-instruments-gurlt-1893.png", "cue": "zahrawi", "name": "Al-Zahrawi, instruments", "sentence": "His instruments as redrawn by E. J. Gurlt in 1893.", "source": "Wellcome Collection, CC BY 4.0", "h": 1500.0, "short": false, "id": "03-zahrawi-instruments-gurlt-1893"}, {"src": "media/0-intro/bitmaps/08-03e-zahrawi-chirurgia-latin-page.png", "cue": "zahrawi", "name": "Chirurgia Albucasis", "sentence": "A page of a Latin manuscript of his surgery.", "source": "Wellcome Collection, CC BY 4.0", "h": 2773.2, "short": false, "id": "03e-zahrawi-chirurgia-latin-page"}, {"src": "media/0-intro/bitmaps/09-04-colomina-wigley-handaxe-illustration.png", "cue": "colomina", "name": "Hand axe (stand-in)", "sentence": "A tool as prosthesis. Stand-in, not from Colomina and Wigley's book.", "source": "Museum de Toulouse, CC BY-SA 4.0", "h": 1862.7, "short": true, "id": "04-colomina-wigley-handaxe-illustration"}, {"src": "media/0-intro/bitmaps/10-05-sarajevo-siege-shelling-destruction.png", "cue": "woods", "name": "Sarajevo under siege (stand-in)", "sentence": "A shelled building. Not Woods's drawing.", "source": "Photo: Christian Maréchal, CC BY 3.0", "h": 2741.8, "short": true, "id": "05-sarajevo-siege-shelling-destruction"}, {"src": "media/0-intro/bitmaps/11-05b-sarajevo-siege-shell-damage-downtown.png", "cue": "woods", "name": "Sarajevo under siege (stand-in)", "sentence": "A shell hole in a facade. Not Woods's drawing.", "source": "Photo: Christian Maréchal, CC BY 3.0", "h": 2794.0, "short": false, "id": "05b-sarajevo-siege-shell-damage-downtown"}, {"src": "media/0-intro/bitmaps/12-06-sensing-prosthetic-hand-MPL.png", "cue": "hand", "name": "Modular Prosthetic Limb", "sentence": "A prosthetic arm with sensors in its hand.", "source": "U.S. Navy photo, public domain", "h": 1242.0, "short": true, "id": "06-sensing-prosthetic-hand-MPL"}, {"src": "media/0-intro/bitmaps/13-07-autographic-tree-rings-illustration.png", "cue": "offenhuber", "name": "Tree rings (stand-in)", "sentence": "A trace that writes itself. Stand-in, not from Offenhuber's book.", "source": "Photo: James St. John, CC BY 2.0", "h": 1237.7, "short": true, "id": "07-autographic-tree-rings-illustration"}, {"src": "media/0-intro/bitmaps/14-08b-labid-verse-8-arabic-only.png", "cue": "labid", "name": "Labid, Mu'allaqa, verse 8", "sentence": "The torrents uncover the ruins like writing whose pens renew it.", "source": "Arabic text: OpenITI", "h": 1048.5, "short": true, "id": "08b-labid-verse-8-arabic-only"}, {"src": "media/0-intro/bitmaps/15-09-diwan-01-khazal-era-desert-bw.png", "cue": "diwan", "name": "Diwan Khazaal", "sentence": "The house in the desert, in Sheikh Khaz'al's time.", "source": "Book scan, credit to log", "h": 1664.6, "short": true, "id": "09-diwan-01-khazal-era-desert-bw"}, {"src": "media/0-intro/bitmaps/16-09-diwan-02-museum-1958-morath-cropped.png", "cue": "diwan", "name": "Diwan Khazaal, 1958", "sentence": "As Kuwait's first national museum.", "source": "Book scan, credit to log", "h": 1370.3, "short": false, "id": "09-diwan-02-museum-1958-morath-cropped"}, {"src": "media/0-intro/bitmaps/17-09-diwan-04-museum-front-datsun.png", "cue": "diwan", "name": "Diwan Khazaal, museum years", "sentence": "The front of the museum.", "source": "Book scan, credit to log", "h": 1397.5, "short": false, "id": "09-diwan-04-museum-front-datsun"}, {"src": "media/0-intro/bitmaps/18-09-diwan-05-ruin-from-the-sand-zaman-2012.png", "cue": "diwan", "name": "Diwan Khazaal, 2012", "sentence": "The ruin from the sand.", "source": "Photo: Samira Akil Zaman, CC BY-NC-SA 2.0", "h": 1863.4, "short": false, "id": "09-diwan-05-ruin-from-the-sand-zaman-2012"}, {"src": "media/0-intro/bitmaps/19-09-diwan-06-ruin-courtyard-zaman-2012.png", "cue": "diwan", "name": "Diwan Khazaal, 2012", "sentence": "The courtyard in ruin.", "source": "Photo: Samira Akil Zaman, CC BY-NC-SA 2.0", "h": 1863.4, "short": false, "id": "09-diwan-06-ruin-courtyard-zaman-2012"}, {"src": "media/0-intro/bitmaps/20-09-diwan-07-ruin-tower-closeup-zaman-2012.png", "cue": "diwan", "name": "Diwan Khazaal, 2012", "sentence": "A tower before the fall of November 2018.", "source": "Photo: Samira Akil Zaman, CC BY-NC-SA 2.0", "h": 1863.4, "short": true, "id": "09-diwan-07-ruin-tower-closeup-zaman-2012"}];
+const WORDS = 370;            // words in the Intro text
+let IMG_SPEED = 0;                // px a second: worked out in layout() so the images finish with the text
+const TEXT_SPEED = 49.7;          // px a second "text should be faster"; this is twice the 24.8 of run 10
+// taken out of the roll (files kept): the two cards with white Arabic text on black, and the last image
+// anything with a white background that is not a photograph has its tones inverted. Done in the image files for:
+// 02-arfaja-sunan-abi-dawud-manuscript-page, 03c-zahrawi-dental-instruments-from-chirurgia, 03d-zahrawi-surgery-treatise-arabic-manuscript, 03-zahrawi-instruments-gurlt-1893, 03e-zahrawi-chirurgia-latin-page
+const REMOVED = ['02c-arfaja-hadith-arabic-only', '08b-labid-verse-8-arabic-only', '09-diwan-07-ruin-tower-closeup-zaman-2012'];
+let STRIP = 277.8;                // height of each text strip: 277.8 on the artboard; taller or shorter when the window is not 16:9
+const ZONE_H = 524.4;             // height of the black zone
+const stage = document.getElementById('stage');
+const wf = document.getElementById('wf'); document.body.appendChild(wf);   // moved out of the stage so it can lie on top of the depth estimate
+const rollTop = document.getElementById('rollTop'), rollBottom = document.getElementById('rollBottom');
+const strip = document.getElementById('strip'), card = document.getElementById('card');
+const cName = document.getElementById('cName'), cSent = document.getElementById('cSent'), cSrc = document.getElementById('cSrc');
+const clock = document.getElementById('clock');
+let H = 0, V, DURATION, schedule = [];
+
+let EXTRA = 0;                    // artboard px the window shows above and below the 1080 (negative when the window is wider than 16:9)
+function fit() {
+  const sc = innerWidth / 1920;                              // the artboard always spans the full width
+  const extra = (innerHeight / sc - 1080) / 2;               // artboard px gained (or lost) above and below when the window is not 16:9
+  stage.style.transform = `translate(0px, ${extra * sc}px) scale(${sc})`;
+  wf.style.transform = stage.style.transform;   // the workflow sits outside the stage, above the depth estimate, and is scaled the same way
+  STRIP = Math.max(0, 277.8 + extra);
+  const top = document.getElementById('top'), bottom = document.getElementById('bottom');
+  top.style.top = (-extra) + 'px'; top.style.height = STRIP + 'px'; bottom.style.height = STRIP + 'px';
+  EXTRA = extra;
+  if (H) layout();
+  try { if (wfOpen !== undefined && wfEl.rows.length) layoutWorkflow(wfOpen); } catch (e) {}   // not yet set up on the first call
+}
+addEventListener('resize', fit); fit();
+
+const SHEET_GAP = 120;            // a minor gap between the last line of text and the depth estimate that follows it. 11:23: 28.35 was "very very very very" tight. 120 = two lines of the text's leading
+function layout() {
+  const last = rollBottom.lastElementChild;
+  H = rollBottom.scrollHeight - parseFloat(getComputedStyle(last).marginBottom);
+  V = TEXT_SPEED;
+  schedule = IMAGES.filter(m => !REMOVED.includes(m.id)).map(m => ({m}));
+  // the images are stacked into one column that rises at ONE constant speed
+  strip.innerHTML = ''; let y = 0;
+  schedule.forEach(sc => {
+    const el = new Image(); el.src = sc.m.src; el.alt = sc.m.name; el.style.height = sc.m.h + 'px'; strip.appendChild(el);
+    sc.y = y; y += sc.m.h;
+  });
+  // the images end when the text ends, so their speed is whatever makes the column finish at that moment
+  const WIN_H = 1080 + 2 * (STRIP - 277.8);   // window height in artboard px
+  const textEnd = (H + 2*STRIP) / V;
+  SHEET_IN = (H + SHEET_GAP) / V;                           // the depth sheet's top edge sits right under the last line of text, so it enters when that line has fully come in
+  SHEET_FULL = (H + SHEET_GAP + WIN_H) / V;               // its top edge reaches the top of the window: the whole frame is the depth estimate
+  const imagesEnd = (H + SHEET_GAP + STRIP) / V;          // the images finish as the sheet reaches the bottom of their zone
+  IMG_SPEED = y / (imagesEnd - START_FADE);
+  COLUMN = y;
+  // the first image starts by fading in, already in place in the zone, not by being pulled in from below
+  KNOTS = [[0, ZONE_H], [START_FADE, ZONE_H], [imagesEnd, y + ZONE_H]];   // it holds still while it fades in, then the column starts to rise       // first image starts in at 0 s; the last has left through the top at imagesEnd
+  FLY_END = SHEET_FULL + FLY_SECONDS;
+  OUT_END = SECOND_MDE ? FLY_END - OVERLAP_SECONDS + OUT_SECONDS : FLY_END - MDE_CUT; STRIP_END = OUT_END + (SECOND_MDE ? STRIP_SECONDS : 0);   // second depth estimate: pulled back and settled; colours gone
+  WF_START = STRIP_END + END_FADE;              // the workflow has faded in
+  DURATION = WF_START + OVERVIEW_SECONDS + WF_TOTAL;   // then, in order, Condition to Memoir each open and read left to right
+  TEXT_END = textEnd;
+}
+let TEXT_END = 0, COLUMN = 0, SHEET_IN = 0, SHEET_FULL = 0, FLY_END = 0;
+const START_FADE = 0.8;           // seconds for the first image and its reference to fade in
+const DOT = 1.6;                  // as in the very first attempt (run 22): each square 1.6 x its place, so squares overlap and the picture is solid
+const DOT_26 = 1.25;                 // dots slightly wider than the gap between them, so at full frame they close up into a clear picture on the pale page
+const DOT_OLD = 0.9;                  // dot width as a share of the spacing between dots. Settings follow carousel.html: round dots cut by discard, full density, size tied to distance
+const PIVOT = 3;                  // metres ahead of the viewpoint that a drag turns the view about
+const FLY_SECONDS = 20;           // seconds to travel through the depth estimate when it plays by itself
+const END_FADE = 0.8;             // seconds for the workflow to fade in
+let KNOTS = [];
+function risen(t) {                                // px of the column that have come in past the zone's bottom edge
+  if (t <= KNOTS[0][0]) return KNOTS[0][1];
+  for (let i = 1; i < KNOTS.length; i++) if (t <= KNOTS[i][0]) {
+    const [t0, y0] = KNOTS[i-1], [t1, y1] = KNOTS[i];
+    return y0 + (y1 - y0) * (t - t0) / (t1 - t0);
+  }
+  return KNOTS[KNOTS.length-1][1];
+}
+
+// ---- depth estimate as a cloud of points (plain WebGL, no library) ----
+const depthCanvas = document.getElementById('depth');
+let gl = null, glProg = null, glN = 0, glU = {}, PASS_Z = 20, KEPT = 0, MEDIAN_Z = 8;
+const TRACE_ON = false;          // the second estimate is back; at its end it fades away. true = it turns into the line trace behind the workflow instead, as in build 02:00
+const SECOND_MDE = true;          // "for now" the view reaches the end of the depth estimate and it fades away. true = the second estimate and its line trace come back, as in build 02:00
+const MDE_CUT = 2.5;             // the last seconds of the travel show nothing (everything has been passed), so the fade ends this long before them (measured in stills)
+const MDE_FADE = 4;               // seconds, or the same amount of scrolling, over which the estimate fades away at its end
+const GROUND = 0x2D;              // back to the 22:36 setting (our black #2D2D2D fading to cream); my 23:19 change to #000000 was a misreading
+const JITTER = 0;                 // 0 = exact grid, as in the first attempt
+const EDGE_CUT = 1e9;             // no edge cut, as in the first attempt (0.012 was the later setting)
+// looking around inside the depth estimate (drag), as in a Rhino viewport
+let yaw = 0, pitch = 0, panX = 0, panY = 0;
+// Two depth estimates. 0 = photo 04, the museum front: the view travels in through it. 1 = photo 06, the ruin courtyard:
+// after passing through the first, the view is inside the second and pulls back out of it until it settles full bleed; then its colours
+// are stripped to true white and it stays behind the workflow as a ground that can still be turned by dragging.
+const CLOUDS = [], TRACE = {n: 0, buf: null};
+const OUT_SECONDS = 14;           // time, or the same amount of scrolling, to pull back out of the second depth estimate
+const STRIP_SECONDS = 0;          // the colours go while it pulls back, not after
+const BLEND_FROM = 0.5;           // how far through the first estimate the second starts to blend in
+const BACK_FROM = 0.34;           // the back of the second estimate as far as anything of it is in the frame: beyond this share of its depth the frame is empty (measured in stills)
+const MARK_SHAPE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAACsklEQVR4XqVXPWsUURQ9986LkARCvlAwhRAhrE0KRbD3F9iIhU1qsRTEoEZI4W8IWFnYiEVaTS8Isdh8oQSRkIhGoglG2Oy8e2V2dp1Jdt7uvHmn3J175sy5H+8+wAnG4OKO2J1ng2D3U73ia6vawup0FQbiwU09EVVp6voQk7cGgyfaSBU0dB7Gl4Ao+iw2JYjtRyJfCYQLf1RSAtGDUbgIXP4SxoYz1drLaxck98fIeAUFU5C2bBIzVYHgSqZB4U8AzOQtuOE2wQHiurazqGp1jT3zGNHVThLTRF5DVPwqRxpJb8NmERa3nC4Wgnh8P6/A6vaAVzsYLGgzLcN2Nes9n3ZgunRo23Wcwtq9SS49FcjgrcZ5AaqxvikvweDR2fiE4QEGih07AxrAnDZPfUArk7HexbkSDBxhTuOu+IRB7iDq5wMZ4GFhvKqI3AdMr8nCBri8rKcTkEGsLk8DplsFMXNkEu7zz4+6/cuXw++nowAZEzH/r6xEdorZ+W+J3T0Qq36Zn+08HxFAYAFfHMbYTO3mdYLtU7FqDfTDyvr2LxzvSSsYIwsbx5La3p29bti0xkWONx6PJM1YW0t/aDaLklcEiTuPrtWAobo2rLQVeEBEbEPrQ1jUE4+wMzjRRfox6TcqTkHxk3qcGaXQr7b7gvc1QIPqPi9R3PctTsS0FJ5G1LaqF9JWDWBMVC/lCXB4MyXdHdLOLQQOlAyVR1qGwKGaIHCsJ4YEHixA6NHWymvY4Rp8vCcfEbZg+Kw4xRNJ+eBFfskSvGqy1+Apv+a5UHrRdA3VSFayXVnwTiLHF7in8qdch+C9U6qLQLGZ/UfYdd453AS76PiuHPsTJMMyw9FBBQVHf/MmeHsA+r7XObNEvh46dzOnB5F92TmzLL9WVxbdCL76ggMv3wlDmev/PwUVndxCOw9ZAAAAAElFTkSuQmCC';   // the mark from Assemblagetype.ai, white on black
+const EDGE_GAIN = 0.9;             // how readily a change in the photograph counts as a contour
+const LINE_WIDTH = 0.25;            // his stroke width, in units of a 1440-wide page (read from assets/pfm-bgs/page-01.svg: stroke-width .25)
+const LINE_REST = [0x58, 0x58, 0x58];   // the lines at rest. His are #5e5e5e on #333333; this keeps the same step above our black #2D2D2D
+const LIGHT_R = 300;               // radius of the pointer's light, in page px at 1920 wide (300 on prosthesis-memoir.html)
+const light = {x: -4000, y: -4000, tx: -4000, ty: -4000};
+addEventListener('pointermove', e => { light.tx = e.clientX; light.ty = e.clientY; });
+document.documentElement.addEventListener('pointerleave', () => { light.tx = light.ty = -4000; });   // the light goes when the pointer leaves the page
+const INVERT_FROM = 0.45, INVERT_TO = 0.75;   // the stretch of the first estimate over which its colours invert. Halfway through an inversion every colour is the same mid grey, so it is kept short.
+const FADE_SECONDS = 3;           // the second comes in over this long
+const OVERLAP_SECONDS = 6;        // the second starts this long before the first has been passed, so the frame is never empty
+const WHITE_FROM = 0.5;           // the colour starts to go at this share of the way out of the second
+const IN_FROM = 0.02;             // where in the second estimate the view is when it starts to blend in
+const DOT2 = 0.3;                 // the second estimate's squares are 70 % smaller than the first's
+const OUT_FROM = 0.3;             // where the pull-back starts: this share of the way through the second estimate
+let OUT_END = 0, STRIP_END = 0, cloudShown = -1;
+async function initDepth() {
+  const sets = [typeof DEPTH04 !== 'undefined' ? DEPTH04 : null, typeof DEPTH06 !== 'undefined' ? DEPTH06 : null];
+  if (!sets[0]) return;
+  const bin = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const built = [];
+  for (const D of sets) {
+    if (!D) continue;
+    const {w, h, f, zmin, zmax} = D;
+    const dq = new Uint16Array(bin(D.d).buffer);
+    // colours come from the photograph, stored as a picture and read back pixel by pixel
+    const im = new Image(); im.src = D.img; await im.decode();
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, w, h);
+    const rgba = cx.getImageData(0, 0, w, h).data;
+    const Z = k => zmin + dq[k] / 65535 * (zmax - zmin);              // metres, as estimated by Depth Pro
+    // his page's light acts on line art (thin strokes on a plain ground). So each mark is given a contour strength:
+    // how sharply the photograph's brightness changes at that point (Sobel). The light then lifts the contours, not everything.
+    const L = new Float32Array(w * h); for (let k = 0; k < w * h; k++) L[k] = 0.299 * rgba[4*k] + 0.587 * rgba[4*k+1] + 0.114 * rgba[4*k+2];
+    const edgeAt = (i, j) => { if (i < 1 || j < 1 || i > h - 2 || j > w - 2) return 0; const k = i * w + j;
+      const gx = L[k-w+1] + 2*L[k+1] + L[k+w+1] - L[k-w-1] - 2*L[k-1] - L[k+w-1], gy = L[k+w-1] + 2*L[k+w] + L[k+w+1] - L[k-w-1] - 2*L[k-w] - L[k-w+1];
+      return Math.min(255, Math.hypot(gx, gy) * EDGE_GAIN); };
+    let pos = new Float32Array(w * h * 3), col = new Uint8Array(w * h * 4), n = 0;
+    for (let i = 0, k = 0; i < h; i++) for (let j = 0; j < w; j++, k++) {
+      const z = Z(k);
+      const dmax = Math.max(j > 0 ? Math.abs(z - Z(k-1)) : 0, j < w-1 ? Math.abs(z - Z(k+1)) : 0, i > 0 ? Math.abs(z - Z(k-w)) : 0, i < h-1 ? Math.abs(z - Z(k+w)) : 0);
+      if (dmax > EDGE_CUT * z) continue;                               // edge cut (off while EDGE_CUT is very large, as in the first attempt)
+      const jx = (((j * 73856093) ^ (i * 19349663)) >>> 0) % 1000 / 1000 - 0.5, jy = (((j * 83492791) ^ (i * 2971215073)) >>> 0) % 1000 / 1000 - 0.5;
+      pos[3*n] = (j + 0.5 + jx * JITTER - w/2) / f * z; pos[3*n+1] = (i + 0.5 + jy * JITTER - h/2) / f * z; pos[3*n+2] = z;
+      col[4*n] = rgba[4*k]; col[4*n+1] = rgba[4*k+1]; col[4*n+2] = rgba[4*k+2]; col[4*n+3] = edgeAt(i, j); n++;
+    }
+    const sample = []; for (let k = 0; k < dq.length; k += 149) sample.push(dq[k]); sample.sort((a, b) => a - b);
+    built.push({D, n, pos: pos.subarray(0, 3*n), col: col.subarray(0, 4*n),
+      pass: zmin + sample[Math.floor(sample.length * 0.995)] / 65535 * (zmax - zmin) + 0.3});   // just beyond 99.5 % of the points: the view is through
+  }
+  gl = depthCanvas.getContext('webgl', {antialias: false, alpha: false});
+  if (!gl) return;
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  glProg = gl.createProgram();
+  gl.attachShader(glProg, sh(gl.VERTEX_SHADER, `
+    #define EDGE_LO 0.32
+    #define EDGE_HI 0.62
+    attribute vec3 aPos; attribute vec4 aCol4; uniform float uCam, uPt, uNear, uFar, uPivot, uWhite, uLightR, uInv, uLine, uCover; uniform vec3 uLineRest; uniform vec2 uScale, uPan, uLight, uHalf; uniform vec3 uBg; uniform mat3 uRot; varying vec3 vCol; varying float vSize;
+    void main() {
+      vec3 aCol = aCol4.rgb;
+      vec3 p = aPos - vec3(0.0, 0.0, uCam);                       // seen from the travelling viewpoint
+      p = uRot * (p - vec3(0.0, 0.0, uPivot)) + vec3(uPan, uPivot);   // turned about a point uPivot metres ahead, then slid sideways
+      float z = p.z;
+      if (z < uNear) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; }   // already passed
+      gl_Position = vec4(p.x / z * uScale.x, -p.y / z * uScale.y, clamp((z - uNear) / (uFar - uNear), 0.0, 1.0) * 2.0 - 1.0, 1.0);
+      gl_PointSize = min(uPt * aPos.z / z, 96.0);                // each mark keeps one size in the world, so it grows as the view gets close
+      vSize = gl_PointSize;
+      // at rest the second estimate is a little darker than the ground (darker where the photograph is darker), and true white where the pointer's light falls
+      // the light is two copies of the same artwork at two brightnesses,
+      // the second shown through a round mask at the pointer. Here the artwork is the courtyard (as a negative, since the page is inverted):
+      // at rest each mark is darker than the ground; under the light it is that same picture brought up, its brightest marks true white.
+      // At rest: the fill is a little darker than the ground and the contours are the grey of his strokes (#5e5e5e). Under the light the contours go to white
+      // (his brightness 2.75 takes #5e5e5e to near white); the fill is left alone, as his plain page ground is.
+      float e = smoothstep(EDGE_LO, EDGE_HI, aCol4.a);
+      vec3 rest = mix(uBg * 0.82, vec3(0.369), e);
+      vec3 lit = mix(rest, vec3(1.0), e);
+      // the mask's stops, one for one, from .bg-light: 1 at the centre, .72 at 14 %, .42 at 32 %, .2 at 52 %, .07 at 74 %, 0 at the edge
+      float ld = length((gl_Position.xy - uLight) * uHalf) / uLightR;
+      float lift = ld < 0.14 ? mix(1.0, 0.72, ld / 0.14) : ld < 0.32 ? mix(0.72, 0.42, (ld - 0.14) / 0.18) : ld < 0.52 ? mix(0.42, 0.2, (ld - 0.32) / 0.2) : ld < 0.74 ? mix(0.2, 0.07, (ld - 0.52) / 0.22) : ld < 1.0 ? mix(0.07, 0.0, (ld - 0.74) / 0.26) : 0.0;
+      vCol = mix(mix(aCol, vec3(1.0) - aCol, uInv), mix(rest, lit, lift), uWhite);
+      if (uLine > 0.5) { vCol = mix(uBg, mix(uLineRest, vec3(1.0), lift), uCover); vSize = 0.0; }   // the line trace: its own grey at rest, white under the light   // uInv 1 = the photograph's colours inverted
+    }`));
+  gl.attachShader(glProg, sh(gl.FRAGMENT_SHADER, `precision mediump float; varying vec3 vCol; varying float vSize; uniform float uAlpha; uniform sampler2D uMask;
+    void main() {
+      // the marks are the exact shape from his file Assemblagetype.ai (layer Border, the 18 pt red mark), carried here as a 64 x 64 mask.
+      // Under 5 px a mark is too small to carry a shape and stays a square.
+      if (vSize > 5.0 && texture2D(uMask, gl_PointCoord).r < 0.5) discard;
+      gl_FragColor = vec4(vCol, uAlpha);
+    }`));
+  gl.linkProgram(glProg); gl.useProgram(glProg);
+  for (const c of built) {
+    c.pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, c.pb); gl.bufferData(gl.ARRAY_BUFFER, c.pos, gl.STATIC_DRAW);
+    c.cb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, c.cb); gl.bufferData(gl.ARRAY_BUFFER, c.col, gl.STATIC_DRAW);
+    c.pos = c.col = null; CLOUDS.push(c);
+  }
+  // the settled second estimate is a line trace, as the grounds of prosthesis-memoir.html are (Illustrator Image Trace, 0.25 strokes).
+  // TRACE06 holds the outlines; each point has its estimated depth, so the drawing can be turned like the estimate it comes from.
+  if (typeof TRACE06 !== 'undefined' && CLOUDS[1]) {
+    const D = CLOUDS[1].D, u = new Uint16Array(bin(TRACE06.d).buffer);
+    const P = k => { const x = u[k] / TRACE06.q, y = u[k+1] / TRACE06.q, z = D.zmin + u[k+2] / 65535 * (D.zmax - D.zmin); return [(x - D.w/2) / D.f * z, (y - D.h/2) / D.f * z, z]; };
+    let count = 0; for (let k = 0; k < u.length;) { const n = u[k]; count += n - 1 + u[k+1]; k += 2 + 3 * n; }
+    const arr = new Float32Array(count * 6); let o = 0; const put = k => { const p = P(k); arr[o++] = p[0]; arr[o++] = p[1]; arr[o++] = p[2]; };
+    for (let k = 0; k < u.length;) { const n = u[k], closed = u[k+1]; k += 2;
+      for (let m = 0; m < n - 1; m++) { put(k + 3*m); put(k + 3*m + 3); }
+      if (closed) { put(k + 3*(n-1)); put(k); }
+      k += 3 * n; }
+    TRACE.n = count * 2; TRACE.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TRACE.buf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+  }
+  glU.aPos = gl.getAttribLocation(glProg, 'aPos'); glU.aCol = gl.getAttribLocation(glProg, 'aCol4');
+  gl.enableVertexAttribArray(glU.aPos); gl.enableVertexAttribArray(glU.aCol);
+  ['uCam','uPt','uNear','uFar','uScale','uRot','uPivot','uPan','uWhite','uAlpha','uLight','uLightR','uHalf','uBg','uInv','uLine','uLineRest','uCover'].forEach(n => glU[n] = gl.getUniformLocation(glProg, n));
+  const mk = new Image(); mk.src = MARK_SHAPE; await mk.decode();
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mk);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(gl.getUniformLocation(glProg, 'uMask'), 0);
+  PASS_Z = CLOUDS[0].pass; gl.enable(gl.DEPTH_TEST);
+}
+// The dates shown beside the two estimates. Placeholders until confirmed: photo 04 (museum front, book scan) has no date on file, only that it is from the museum years;
+// photo 06 (Zaman) was uploaded on 1 Dec 2012, its date taken is not stated.
+const MDE_DATES = ['1957 to 1976', '2012'];
+const DATE_TONE = [{now: 0, want: 0, lum: 1}, {now: 1, want: 1, lum: 0}];   // 0 = our black, 1 = our cream
+let datePx = null;
+function measureDates(cw, ch, dpr, shown) {
+  // mean brightness of the picture under each date, read back from the frame just drawn; `shown` = how much of the estimate shows over the cream page (it fades at the end)
+  ['date1', 'date2'].forEach((id, i) => {
+    const el = document.getElementById(id); if (+el.style.opacity < 0.02) return;
+    const r = el.getBoundingClientRect(), x = Math.max(0, Math.floor(r.left * dpr)), w = Math.min(cw - x, Math.ceil(r.width * dpr)), h = Math.min(ch, Math.ceil(r.height * dpr)), y = Math.max(0, Math.floor(ch - r.bottom * dpr));
+    if (w < 2 || h < 2) return;
+    if (!datePx || datePx.length < w * h * 4) datePx = new Uint8Array(w * h * 4);
+    gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, datePx);
+    let sum = 0, n = 0; for (let k = 0; k < w * h * 4; k += 28) { sum += 0.2126 * datePx[k] + 0.7152 * datePx[k+1] + 0.0722 * datePx[k+2]; n++; }
+    const lumNow = (sum / n / 255) * shown + 0.875 * (1 - shown), d = DATE_TONE[i]; d.lum += (lumNow - d.lum) * 0.06; const lum = d.lum;   // averaged over about a second, so a bright patch passing by does not flip it
+    if (lum < 0.47) d.want = 1; else if (lum > 0.57) d.want = 0;          // between the two it keeps the colour it has, so it does not flicker
+  });
+}
+function drawDates(t) {
+  const d1 = document.getElementById('date1'), d2 = document.getElementById('date2');
+  if (!d1.textContent) { d1.textContent = MDE_DATES[0]; d2.textContent = MDE_DATES[1]; }
+  const k = x => Math.max(0, Math.min(1, x)), cross = k((t - (FLY_END - OVERLAP_SECONDS)) / FADE_SECONDS);   // the same moment and length as the second estimate coming in
+  const live = SECOND_MDE && CLOUDS.length > 1 && gl;
+  const sm = x => { x = k(x); return x * x * (3 - 2 * x); }, mixc = a => `rgb(${Math.round(0x2D + (0xDF - 0x2D) * a)},${Math.round(0x2D + (0xE0 - 0x2D) * a)},${Math.round(0x2D + (0xDE - 0x2D) * a)})`;
+  const fly = k((t - SHEET_FULL) / FLY_SECONDS), out = k((t - (FLY_END - OVERLAP_SECONDS)) / OUT_SECONDS);
+  // the colour follows what is actually behind the text. Each frame the patch of the picture under each date is measured (measureDates, below);
+  // on a light patch the date is our black, on a dark patch our cream, and it eases from one to the other.
+  DATE_TONE.forEach((d, i) => { d.now += (d.want - d.now) * 0.12; (i ? d2 : d1).style.color = mixc(d.now); });
+  d1.style.opacity = live ? k((t - SHEET_FULL) / 1.5) * (1 - k(cross * 2)) : 0;   // both dates now share one place, so the first is gone before the second comes
+  d2.style.opacity = live ? k(cross * 2 - 1) * (1 - k((t - (OUT_END - MDE_FADE)) / MDE_FADE)) : 0;
+}
+function drawDepth(t) {
+  if (!gl || !CLOUDS.length || t < SHEET_IN) { depthCanvas.style.display = 'none'; return; }   // before it is pulled in
+  const two = SECOND_MDE && CLOUDS.length > 1, after = t >= FLY_END;
+  if (after && !two) { depthCanvas.style.display = 'none'; return; }
+  const which = after ? 1 : 0;
+  if (which !== cloudShown) { if (cloudShown >= 0) yaw = pitch = panX = panY = 0; cloudShown = which; }   // the second estimate starts from its straight view
+  depthCanvas.style.display = 'block';
+  const scale = innerWidth / 1920;
+  const up = Math.min(innerHeight, (t - SHEET_IN) * V * scale);          // how far the sheet has been pulled up, in window px
+  depthCanvas.style.transform = `translateY(${innerHeight - up}px)`;
+  depthCanvas.style.opacity = SECOND_MDE ? (TRACE_ON ? 1 : 1 - Math.max(0, Math.min(1, (t - (OUT_END - MDE_FADE)) / MDE_FADE))) : 1 - Math.max(0, Math.min(1, (t - (FLY_END - MDE_CUT - MDE_FADE)) / MDE_FADE));
+  if (SECOND_MDE && !TRACE_ON && t >= OUT_END) { depthCanvas.style.display = 'none'; return; }   // it fades away as the view reaches its end
+  const dpr = Math.min(devicePixelRatio || 1, 2), cw = Math.round(innerWidth * dpr), ch = Math.round(innerHeight * dpr);
+  if (depthCanvas.width !== cw || depthCanvas.height !== ch) { depthCanvas.width = cw; depthCanvas.height = ch; }
+  gl.viewport(0, 0, cw, ch);
+  const A = cw / ch;
+  const fly = Math.max(0, Math.min(1, (t - SHEET_FULL) / FLY_SECONDS));  // first estimate: 0 = standing where the photograph was taken; 1 = past the farthest point
+  const out = Math.max(0, Math.min(1, (t - (FLY_END - OVERLAP_SECONDS)) / OUT_SECONDS)), eased = out * out * (3 - 2 * out);   // second estimate: from its back to its front, slowing as it settles   // second estimate: pulling back, slowing as it settles
+  // the two estimates are stacked back to back. The view goes in at the front of the first and out at its back,
+  // then in at the back of the second and out at its front, where it is full bleed. On the way out its squares lose their colour to true white. The ground keeps its colour.
+  const ivr = Math.max(0, Math.min(1, (fly - INVERT_FROM) / (INVERT_TO - INVERT_FROM))), INV = !SECOND_MDE ? 0 : after ? 1 : ivr * ivr * (3 - 2 * ivr);   // everything inverts on the way through the first estimate and stays inverted: the page ends dark
+  const started = two && out > 0, white = Math.max(0, Math.min(1, (out - WHITE_FROM) / (1 - WHITE_FROM)));
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  gl.uniformMatrix3fv(glU.uRot, false, [cy, sy*sp, -sy*cp,  0, cp, sp,  sy, -cy*sp, cy*cp]);   // yaw about the vertical, then pitch
+  gl.uniform1f(glU.uPivot, PIVOT); gl.uniform2f(glU.uPan, panX, panY); gl.uniform1f(glU.uNear, 0.05);
+  // the ground is our black (#2D2D2D) and turns step by step into our cream while the view travels in; it stays the cream from then on.
+  // after the second estimate the page is dark. The ground goes from our black (#2D2D2D) to the exact inverse of the cream (#201F21) and no longer turns light on the way.
+  gl.clearColor(GROUND / 255, GROUND / 255, GROUND / 255, 1);   // 00:51, colour doctrine: the ground is our black #2D2D2D all the way, not the inverse of the cream
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  // one mark size for both estimates, taken from the first: DOT x the gap between the first's neighbouring points, never under one screen pixel
+  const D0 = CLOUDS[0].D, MARK = Math.max(1.0, Math.max(2 / (D0.w / D0.f), 2 / (D0.h / D0.f * A)) / D0.f * cw / 2 * DOT);
+  light.x += (light.tx - light.x) * 0.14; light.y += (light.ty - light.y) * 0.14;      // the light eases toward the pointer, as on prosthesis-memoir.html
+  gl.uniform2f(glU.uLight, light.x / innerWidth * 2 - 1, 1 - light.y / innerHeight * 2); gl.uniform2f(glU.uHalf, innerWidth / 2, innerHeight / 2);
+  gl.uniform1f(glU.uLightR, LIGHT_R * innerWidth / 1440); gl.uniform3f(glU.uBg, 0x20 / 255, 0x1F / 255, 0x21 / 255);   // his page is 1440 units wide, so 300 of its units is 300/1440 of the window (I had 300/1920: a smaller light)
+  const cloud = (c, cam, white, alpha, inv) => {
+    const {w, h, f, zmax} = c.D, S = Math.max(2 / (w / f), 2 / (h / f * A));   // the photograph's field of view covers the whole window
+    gl.uniform1f(glU.uCam, cam); gl.uniform1f(glU.uInv, inv); gl.uniform1f(glU.uWhite, white); gl.uniform1f(glU.uAlpha, alpha); gl.uniform1f(glU.uFar, zmax * 3.0);
+    gl.uniform2f(glU.uScale, S, S * A); gl.uniform1f(glU.uPt, MARK);   // each square is dot x the gap between neighbours, never under one screen pixel
+    gl.bindBuffer(gl.ARRAY_BUFFER, c.pb); gl.vertexAttribPointer(glU.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, c.cb); gl.vertexAttribPointer(glU.aCol, 4, gl.UNSIGNED_BYTE, true, 0, 0);
+    gl.drawArrays(gl.POINTS, 0, c.n);
+  };
+  gl.disable(gl.BLEND);
+  gl.uniform1f(glU.uLine, 0);
+  const haveTrace = TRACE_ON && TRACE.n > 0, markAlpha = haveTrace ? 1 - white : 1;          // with the trace, the marks give way to the lines as the second estimate settles
+  if (started && markAlpha > 0.004) {
+    const a2 = Math.min(1, (t - (FLY_END - OVERLAP_SECONDS)) / FADE_SECONDS) * markAlpha;
+    if (a2 < 1) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
+    cloud(CLOUDS[1], CLOUDS[1].pass * BACK_FROM * (1 - eased), (haveTrace || !TRACE_ON) ? 0 : white, a2, INV);
+    gl.disable(gl.BLEND);
+  }
+  if (started && haveTrace && white > 0) {
+    const c = CLOUDS[1], {w, h, f, zmax} = c.D, S = Math.max(2 / (w / f), 2 / (h / f * A));
+    // his strokes are 0.25 of a 1440-unit page. A line here is one screen dot wide, so it is drawn at the strength a 0.25 stroke would cover of that dot.
+    const cover = Math.max(0.2, Math.min(1, LINE_WIDTH * innerWidth / 1440 * dpr));
+    gl.uniform1f(glU.uLine, 1); gl.uniform3f(glU.uLineRest, LINE_REST[0] / 255, LINE_REST[1] / 255, LINE_REST[2] / 255);
+    gl.uniform1f(glU.uCam, c.pass * BACK_FROM * (1 - eased)); gl.uniform1f(glU.uWhite, 1); gl.uniform1f(glU.uInv, 0); gl.uniform1f(glU.uAlpha, 1); gl.uniform1f(glU.uCover, white * cover);
+    gl.uniform3f(glU.uBg, GROUND / 255, GROUND / 255, GROUND / 255);   // every line one thickness and one strength. The line's colour is mixed with the ground beforehand and drawn solid, so where two lines cross they do not add up.
+    gl.uniform1f(glU.uFar, zmax * 3.0); gl.uniform2f(glU.uScale, S, S * A);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    gl.bindBuffer(gl.ARRAY_BUFFER, TRACE.buf); gl.vertexAttribPointer(glU.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.disableVertexAttribArray(glU.aCol); gl.vertexAttrib4f(glU.aCol, 0, 0, 0, 1);
+    gl.drawArrays(gl.LINES, 0, TRACE.n);
+    gl.enableVertexAttribArray(glU.aCol); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.uniform1f(glU.uLine, 0);
+  }
+  if (!after) { gl.clear(gl.DEPTH_BUFFER_BIT); cloud(CLOUDS[0], fly * CLOUDS[0].pass, 0, 1, INV); }   // its colours invert step by step as the view goes through it   // the last of the first lies in front of it
+  measureDates(cw, ch, dpr, +depthCanvas.style.opacity);
+}
+
+// ---- workflow = narrative and table of contents ----
+// Working names, not shown on the page: "narrative boxes" (Condition to Memoir) and "prosthetic boxes" (Fragment to Shadow module).
+let shown = null;
+function show(m, n) {
+  if (m === shown) return; shown = m;
+  if (!m) { card.style.opacity = 0; return; }   // fade out; the last words stay on it while it fades
+  cName.textContent = m.name + ' -'; cSent.textContent = m.sentence + ' -'; cSrc.textContent = m.source;
+  card.style.background = n % 2 ? 'var(--green-b)' : 'var(--green-a)';   // the two greens alternate
+  card.style.opacity = 1;
+}
+function render(t) {
+  const s = t * V;                                        // how far the column has rolled
+  rollBottom.style.transform = `translateY(${STRIP - s}px)`;        // enters at the bottom edge of the screen
+  rollTop.style.transform = `translateY(${2*STRIP - s}px)`;         // a line leaving the bottom strip re-enters under the top strip: no text lost
+  drawWorkflow(t);
+  drawDepth(t); drawDates(t);
+  const r = risen(t);
+  strip.style.transform = `translateY(${ZONE_H - r}px)`;             // the column comes in at the zone's bottom edge and leaves at its top
+  let cur = null, n = -1;                                              // the tab names the image crossing the middle of the zone
+  const mid = r - ZONE_H / 2;
+  for (let i = 0; i < schedule.length; i++) if (mid >= schedule[i].y && mid < schedule[i].y + schedule[i].m.h) { cur = schedule[i].m; n = i; }
+  // the reference stays with the last image and fades out together with it, not before it.
+  const fade = 1 - Math.max(0, Math.min(1, (r - COLUMN) / ZONE_H));   // 1 until the last image starts to leave, then down to 0 as it goes
+  const fadeIn = Math.max(0, Math.min(1, t / START_FADE));
+  strip.style.opacity = Math.min(fade, fadeIn);
+  if (r >= COLUMN && schedule.length) { n = schedule.length - 1; cur = schedule[n].m; }
+  show(cur, n);
+  if (r >= COLUMN) { card.style.transition = 'none'; card.style.opacity = fade; }
+  else if (t < START_FADE) { card.style.transition = 'none'; card.style.opacity = fadeIn; }   // the tab fades in with the first image
+  else card.style.transition = '';
+  clock.textContent = `${schedule.length} images at ${IMG_SPEED.toFixed(0)} px a second, done at ${((H+STRIP)/V).toFixed(0)} s · depth full at ${SHEET_FULL.toFixed(0)} s, passed at ${FLY_END.toFixed(0)} s · text at ${V.toFixed(0)} px a second, done at ${TEXT_END.toFixed(0)} s · now ${t.toFixed(1)} s`;
+}
+let t = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, prev = null;
+function frame(now) {
+  // once the frame is the depth estimate, it stops playing by itself. Scrolling travels through it; when the scrolling stops, a drag looks around.
+  const inDepth = t >= SHEET_FULL && t < WF_START;
+  if (prev !== null && playing && !scrolled && now >= holdUntil && !inDepth) t = Math.min(DURATION, t + (now - prev)/1000);
+  depthCanvas.style.cursor = t >= SHEET_FULL ? (dragging ? 'grabbing' : 'grab') : 'default';
+  prev = now; render(t); requestAnimationFrame(frame);
+}
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { if (scrolled) { scrolled = false; playing = true; } else playing = !playing; e.preventDefault(); }   // space lets it play by itself again
+  else if (e.key === 'r' || e.key === 'R') { t = 0; playing = true; }
+  else if (e.key === 'h' || e.key === 'H') { const hud = document.getElementById('hud'); hud.style.display = hud.style.display === 'block' ? 'none' : 'block'; }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { t = Math.min(DURATION, t + 5); e.preventDefault(); }   // down = on, as scrolling down
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { t = Math.max(0, t - 5); e.preventDefault(); }             // up = back, as scrolling up
+});
+// not attached to the mouse any more. It plays by itself, and only scrolling moves it:
+// scroll down to pull the text and images up (forward), scroll up to bring them back. A finger drag on a phone does the same.
+let lastY = null, holdUntil = 0, scrolled = false;
+const RESUME_AFTER = 1000;       // ms after the last scroll before it plays on by itself
+function follow(dyScreen) {
+  const scale = stage.getBoundingClientRect().width / 1920;
+  t = Math.max(0, Math.min(DURATION, t - (dyScreen / scale) / V));
+  holdUntil = performance.now() + RESUME_AFTER;
+  scrolled = true;               // from the first scroll on, scrolling is what tells the story; the page no longer plays by itself
+}
+addEventListener('wheel', e => { follow(-e.deltaY); e.preventDefault(); }, {passive:false});
+// drag = turn the view about a point ahead (like right-drag in a Rhino perspective view); shift + drag = slide it; double-click = back to the straight view
+let dragging = false, dragX = 0, dragY = 0;
+depthCanvas.addEventListener('pointerdown', e => { if (t >= SHEET_FULL) { dragging = true; dragX = e.clientX; dragY = e.clientY; depthCanvas.setPointerCapture(e.pointerId); } });
+depthCanvas.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - dragX, dy = e.clientY - dragY; dragX = e.clientX; dragY = e.clientY;
+  if (e.shiftKey) { panX += dx / innerWidth * PIVOT * 1.2; panY += dy / innerWidth * PIVOT * 1.2; }
+  else { yaw = Math.max(-1.4, Math.min(1.4, yaw - dx / innerWidth * 2.5)); pitch = Math.max(-1.2, Math.min(1.2, pitch - dy / innerWidth * 2.5)); }
+});
+const endDrag = () => dragging = false;
+depthCanvas.addEventListener('pointerup', endDrag); depthCanvas.addEventListener('pointercancel', endDrag);
+depthCanvas.addEventListener('dblclick', () => { yaw = pitch = panX = panY = 0; });
+addEventListener('touchstart', e => lastY = e.touches[0].clientY, {passive:true});
+addEventListener('touchmove', e => { follow(e.touches[0].clientY - lastY); lastY = e.touches[0].clientY; }, {passive:true});
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  buildWorkflow(); initDepth(); layout();   // the points finish loading a moment later; nothing waits on them
+  const q = new URLSearchParams(location.search); if (q.has('t')) { t = parseFloat(q.get('t')); playing = false; }
+  requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>

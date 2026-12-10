@@ -1,0 +1,197 @@
+{
+  "_status": "Order of the Condition timeline, 9 Dec 2026. One step per image; an aerial image sits below it; the model camera matches the image. Model state (Khaled, 17:17): the model shows the opposite of the image: a pre-ruin image is paired with the ruin, a post-ruin image with the pre-ruin building. Which pre-ruin layer is used for a post-ruin image (Khaled, 17:31) depends on the period the image belongs to: the residence, as built (Rhino layer 01), or the museum (Rhino layer 02). The four ruin images now in the sequence follow the museum years, so they use the museum state.",
+  "text_only": [
+    {
+      "year": 1954,
+      "label": "Rain - Moisture - 1954",
+      "text": "In 1954 heavy rainfall damaged the Diwan and the family left.",
+      "after_step": 5
+    }
+  ],
+  "steps": [
+    {
+      "image": "media/1-condition/01 Condition - Site - view from above - date to confirm.jpg",
+      "label": "Condition - Site - view from above - date to confirm",
+      "aerial_below": [
+        "none in hand"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/02 Condition - Site - museum plan - date to confirm.jpg",
+      "label": "Condition - Site - museum plan - date to confirm",
+      "aerial_below": [
+        "none in hand"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/03 Condition - As built - about 1927 - front view - Sabri et al 2020 Fig 1.png",
+      "label": "Condition - As built - about 1927 - front view - Sabri et al 2020 Fig 1",
+      "aerial_below": [
+        "none in hand"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/04 Condition - As built - about 1927 - back view - Sabri et al 2020 Fig 1.jpg",
+      "label": "Condition - As built - about 1927 - back view - Sabri et al 2020 Fig 1",
+      "aerial_below": [
+        "none in hand"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/05 Condition - Family house - before 1954 - postcard with message.jpg",
+      "label": "Condition - Family house - before 1954 - postcard with message",
+      "aerial_below": [
+        "none in hand"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/06 Political - Museum - from 1957 - book photograph.jpg",
+      "label": "Political - Museum - from 1957 - book photograph",
+      "aerial_below": [
+        "USGS 1968, 1969, 1972: not in hand yet"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/07 Political - Museum - museum years - book spread.jpg",
+      "label": "Political - Museum - museum years - book spread",
+      "aerial_below": [
+        "USGS 1968, 1969, 1972: not in hand yet"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/08 Political - Museum - museum years - front with cannons.jpg",
+      "label": "Political - Museum - museum years - front with cannons",
+      "aerial_below": [
+        "USGS 1968, 1969, 1972: not in hand yet"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/09 Political - Museum - museum years - gathering in front.jpg",
+      "label": "Political - Museum - museum years - gathering in front",
+      "aerial_below": [
+        "USGS 1968, 1969, 1972: not in hand yet"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/10 Political - Museum - museum years - guide booklet cover.jpg",
+      "label": "Political - Museum - museum years - guide booklet cover",
+      "aerial_below": [
+        "USGS 1968, 1969, 1972: not in hand yet"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/11 Political - Museum - museum years - postage stamp.jpg",
+      "label": "Political - Museum - museum years - postage stamp",
+      "aerial_below": [
+        "USGS 1968, 1969, 1972: not in hand yet"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/12 Political - Museum - museum years - postcard back.jpg",
+      "label": "Political - Museum - museum years - postcard back",
+      "aerial_below": [
+        "USGS 1968, 1969, 1972: not in hand yet"
+      ],
+      "model_camera": "match this image",
+      "model_state": "ruin (today)",
+      "image_state": "pre-ruin",
+      "image_shows": "pre-ruin"
+    },
+    {
+      "image": "media/1-condition/13 War - Structural damage - 1990 - shelled and roofless.jpg",
+      "label": "War - Structural damage - 1990 - shelled and roofless",
+      "aerial_below": [
+        "USGS 1984 (before): not in hand yet",
+        "1991: no open source"
+      ],
+      "model_camera": "match this image",
+      "model_state": "pre-ruin: museum state (1957 to 1990), Rhino layer 02",
+      "image_state": "post-ruin",
+      "image_shows": "post-ruin"
+    },
+    {
+      "image": "media/1-condition/14 Rain - Erosion - by 2020 - two towers standing - Sabri et al 2020 Fig 2.png",
+      "label": "Rain - Erosion - by 2020 - two towers standing - Sabri et al 2020 Fig 2",
+      "aerial_below": [
+        "diwan-khazaal-esri-2013-02-15.jpg",
+        "diwan-khazaal-esri-2015-12-10-date-to-confirm.jpg"
+      ],
+      "model_camera": "match this image",
+      "model_state": "pre-ruin: museum state (1957 to 1990), Rhino layer 02",
+      "image_state": "post-ruin",
+      "image_shows": "post-ruin"
+    },
+    {
+      "image": "media/1-condition/15 Rain - Erosion - by 2020 - walls - Sabri et al 2020 Fig 2.png",
+      "label": "Rain - Erosion - by 2020 - walls - Sabri et al 2020 Fig 2",
+      "aerial_below": [
+        "diwan-khazaal-esri-2013-02-15.jpg",
+        "diwan-khazaal-esri-2015-12-10-date-to-confirm.jpg"
+      ],
+      "model_camera": "match this image",
+      "model_state": "pre-ruin: museum state (1957 to 1990), Rhino layer 02",
+      "image_state": "post-ruin",
+      "image_shows": "post-ruin"
+    },
+    {
+      "image": "media/1-condition/16 Rain - Collapse - tower and rubble - Sabri et al 2020 Fig 2.png",
+      "label": "Rain - Collapse - tower and rubble - Sabri et al 2020 Fig 2",
+      "aerial_below": [
+        "diwan-khazaal-esri-2018-02-07.jpg",
+        "diwan-khazaal-esri-2020-03-01.jpg"
+      ],
+      "model_camera": "match this image",
+      "model_state": "pre-ruin: museum state (1957 to 1990), Rhino layer 02",
+      "image_state": "post-ruin",
+      "image_shows": "post-ruin"
+    }
+  ],
+  "pre_ruin_rule": {
+    "residence period": "as built, Rhino layer 01",
+    "museum period and after": "museum state, Rhino layer 02"
+  }
+}

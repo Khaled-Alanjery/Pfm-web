@@ -1,0 +1,80 @@
+{
+  "_status": "PLACEHOLDER, 9 Dec 2026. One visual form (a square) for registers, factors and impacts, carried through the whole narrative. The final form comes from the reporting platform visualization, which is not designed yet. No pictorial graphics of rain or fire.",
+  "_placement": "DECIDED 9 Dec 2026: a column of squares on the seam between the narrative side and the prosthetic side, present in every section. A square lights when the narrative names it and stays lit while the model shows the part that answers it.",
+  "registers": [
+    {
+      "id": "environmental",
+      "label": "Environmental register"
+    },
+    {
+      "id": "political",
+      "label": "Political register"
+    },
+    {
+      "id": "cultural",
+      "label": "Cultural register"
+    }
+  ],
+  "factors": [
+    {
+      "id": "rain",
+      "label": "Rain and humid air",
+      "register": "environmental",
+      "impact": "Moisture: washing out, swelling and shrinking",
+      "returns": true,
+      "sensor": "Moisture"
+    },
+    {
+      "id": "heat",
+      "label": "Heat",
+      "register": "environmental",
+      "impact": "Thermal cracking",
+      "returns": true,
+      "sensor": "Heat probe"
+    },
+    {
+      "id": "dust",
+      "label": "Dust",
+      "register": "environmental",
+      "impact": "Abrasion",
+      "returns": true,
+      "sensor": "Piezo disc"
+    },
+    {
+      "id": "war",
+      "label": "War",
+      "register": "political",
+      "impact": "Cracking and tilt",
+      "returns": false,
+      "sensor": "Hall sensor, accelerometer"
+    },
+    {
+      "id": "negligence",
+      "label": "Negligence",
+      "register": "political",
+      "impact": "No consolidation since the war: rain, heat and dust act on a bare wall",
+      "returns": false,
+      "sensor": null,
+      "lights_with": [
+        "rain",
+        "heat",
+        "dust"
+      ]
+    }
+  ],
+  "structural": [
+    {
+      "id": "crack",
+      "label": "Cracking",
+      "returns": false,
+      "sensor": "Hall sensor"
+    },
+    {
+      "id": "tilt",
+      "label": "Tilt",
+      "returns": false,
+      "sensor": "Accelerometer"
+    }
+  ],
+  "_source": "Google Doc tab 'CDP: Workflow' and the script. To check against the Miro workflow lines when connections.json is written."
+}
