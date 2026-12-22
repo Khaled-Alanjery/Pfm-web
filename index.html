@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prosthesis for Memoir</title>
+<style>
+:root {
+  --paper: #CECEC8;
+  --ink: #2D2D2D;
+  --black: #000000;
+  --green-a: #009900;
+  --green-b: #009900;
+  --margin: 28.35px;
+  --font: Didot, "Bodoni 72", "Bodoni MT", "Didot LT STD", serif;
+}
+html,body { margin:0; height:100%; background:var(--paper); overflow:hidden; }
+#stage { position:absolute; left:0; top:0; width:1920px; height:1080px; background:var(--paper); transform-origin:0 0; overflow:visible; font-family:var(--font); color:var(--ink); }
+.strip { position:absolute; left:0; width:1920px; height:277.8px; overflow:hidden; }
+#top { top:0; }
+#bottom { top:802.2px; }
+#name { position:absolute; left:0; top:0; width:1920px; height:180px; fill:var(--ink); will-change:transform; animation:name 1.2s ease-out; } @keyframes name { from { opacity:0; } }
+.roll { position:absolute; left:28.4px; top:0; width:1863.3px; font-size:50px; line-height:60px; letter-spacing:-0.05em; font-kerning:auto; text-align:left; font-weight:400; will-change:transform; }
+.roll p { margin:0 0 60px; }
+#zone { position:absolute; left:28.3px; top:277.8px; width:1863.4px; height:524.4px; background:none; }
+#zone { overflow:hidden; }
+#strip { position:absolute; left:0; top:0; width:1863.4px; will-change:transform; }
+#strip img { display:block; width:1863.4px; image-rendering:pixelated; }
+#card { position:absolute; left:1721.6px; top:36.5px; width:110.8px; height:454.2px; background:var(--green-a); box-sizing:border-box; padding:6.1px 5.7px; font-size:12px; line-height:14.4px; letter-spacing:-0.05em; opacity:0; transition:opacity 0.8s linear; }
+#card b { font-weight:normal; display:block; margin-bottom:14.4px; }
+#card i { font-style:normal; display:block; margin-bottom:14.4px; }
+#depth { z-index:2; }
+.mde-date { position:fixed; top:50%; transform:translateY(-50%); z-index:2; font-family:var(--font); font-weight:400; font-size:calc(50 / 1920 * 100vw); line-height:1.2; letter-spacing:-0.05em; color:#2D2D2D; opacity:0; pointer-events:none; white-space:nowrap; }
+#date1 { left:calc(28.4 / 1920 * 100vw); }
+#date2 { left:calc(28.4 / 1920 * 100vw); }
+#end text { font-family:var(--font); font-size:28px; letter-spacing:-0.05em; fill:var(--ink); }
+#depth { position:fixed; left:0; top:0; width:100vw; height:100vh; display:none; will-change:transform; }
+#hud { display:none; z-index:5; position:fixed; left:12px; bottom:10px; font:12px/1.4 -apple-system, Helvetica, Arial, sans-serif; color:#777; background:var(--paper); padding:2px 6px; }
+#hud kbd { border:1px solid #666; padding:0 4px; border-radius:3px; }
+</style>
+<link rel="stylesheet" href="css/workflow.css?v=2">
+</head>
+<body>
+<div id="stage" role="img" aria-label="Intro: the brief rolls upward past a strip of black and white images">
+  <div class="strip" id="top"><svg id="name" viewBox="0 0 1920 180" role="img" aria-label="قلمُ الطلول"><path fill-rule="nonzero" d="M71.67 37.86C71.67 37.86 68.34 44.1 68.14 49.92C68.14 52.96 69.26 55.42 70.44 57.16C70.44 61.57 70.86 65.75 71.47 71.41C74.75 98.47 77.15 112.74 77.72 125.16C76.08 127.25 73.4 129.99 68.9 132.08C64.36 133.97 59.48 134.8 55.14 134.8C41.78 134.8 37.62 127.72 37.62 120.38C37.62 114.61 40.23 109.42 40.23 109.42C40.23 109.22 40.03 109 39.83 109C38.19 109.27 33.44 120.28 33.44 127.88C33.44 138.36 40.65 146.13 51.4 146.13C56.42 146.13 61.84 144.61 66.25 142.57C71.58 140.05 77.51 135.02 77.92 133.13C79.36 128.72 80.01 122.58 80.01 115.77C79.81 108.75 79.76 104.55 78.28 90.86C78.08 88.88 76.95 80.8 74.54 60.92L78.22 50.02C75.31 47.46 71.62 42.58 71.62 38.49ZM71.67 37.86M123.84 119.44C123.84 113.57 121.68 108.53 119.12 103.66C118.1 102.19 115.65 99.25 113.18 99.05C109.71 99.05 106.07 104.03 104.59 108.69C103.35 112.74 102.95 115.66 102.95 117.71C102.95 119.08 103.15 120.13 103.35 120.86C104.38 124.63 106.63 126.32 107.87 126.72C109.29 124.42 111.34 117.28 111.76 115.83C110.73 115.61 108.48 114.77 106.84 113.1C107.87 111.78 109.24 110.69 110.93 110.69C111.7 110.69 112.52 110.89 113.38 111.42L111.34 120.86L117.9 122.33L118.91 117.92C120.15 120.44 121.16 123.16 121.79 125.89C118.91 132.6 112.37 142.46 97.62 147.28C94.49 148.22 91.48 148.6 88.3 148.6C81.7 148.6 79.8 147.75 74.84 147.44C74.18 147.44 73.87 147.55 73.87 147.75C73.87 149.33 91.18 156.03 99.16 156.03C99.82 156.03 100.38 155.99 100.9 155.88C116.05 151.27 122.2 131.77 122.2 131.77C123.57 127.36 123.79 123.22 123.84 119.44ZM123.84 119.44M412.94 110.93C357.61 130.05 292.53 134.72 240.83 134.72C170.44 134.72 129.19 124.44 111.57 115.85C109.22 119.41 108.19 123.04 107.78 126.76C129.8 138.13 171.36 145.9 232.33 145.9C293.25 145.9 352.44 140.91 410.08 120.99ZM412.94 110.93M417.62 40.64C416.54 40.64 415.26 51.03 415.15 56.9C415.15 70.42 419.56 94.32 420.07 107.17C418.9 108.32 417.51 109.43 413.01 110.95C412.04 112.73 410.14 117.56 410.14 120.59L410.14 121.01C418.64 118.03 420.68 115.51 420.68 115.51C421.2 114.67 422.53 108.32 422.93 104.14C425.04 110.95 429.43 120.07 435.79 123.01C435.79 123.01 438.65 116.29 439.68 112.11C430.26 108.54 423.96 96.9 422.12 83.64C419.82 66.9 417.62 40.64 417.62 40.64ZM417.62 40.64M740.91 107.17C685.58 126.29 620.5 130.97 568.8 130.97C498.41 130.97 457.16 120.69 439.53 112.09C437.19 115.65 436.16 119.28 435.75 123C457.77 134.37 499.33 142.14 560.3 142.14C621.22 142.14 680.41 137.15 738.05 117.23ZM740.91 107.17M720.93 28.57C720.93 28.57 717.6 34.71 717.45 40.73C717.45 43.73 718.42 46.13 719.7 47.87C719.7 61.71 724.82 86.87 724.82 102.6C720.93 105.74 716.21 110.15 716.21 110.15C709.87 116.02 709.06 121.9 708.65 123.79C708.18 125.66 707.62 128.6 707.62 130.69C707.62 132.01 707.87 132.96 708.54 132.96C708.7 132.96 708.85 132.9 709.06 132.8C709.06 132.8 710.28 120.01 718.06 113.51C726.46 106.58 740.18 96.1 746.53 94.01C747.85 93.63 749.18 93.48 750.46 93.48C755.07 93.48 759.43 95.52 762.29 97.99C755.75 101.76 745.71 105.32 740.79 107.21C740.39 108.05 739.56 109.94 738.75 111.83C735.06 110.57 733.42 110.15 733.01 109.94C730.35 109.94 729.28 111.04 729.28 112.66C729.28 116.23 734.45 122.26 738.95 123.99C740.75 118.8 739.87 121.43 741.62 116.23C750.82 112.88 764.54 105.74 765.57 103.85C767.51 100.44 768.39 95.1 768.43 91.9C768.43 87.98 764.09 83.19 757.28 83.19C755.79 83.19 754.2 83.41 752.46 83.93C746.32 85.62 734.04 95.05 726.04 101.55C726.62 98.24 727.12 92.48 727.12 88.4C726.96 82.37 726.15 72.19 725.03 63.18C724.62 59.82 724.21 56.68 723.79 51.63L727.48 40.73C724.46 38.21 720.89 33.49 720.89 29.46C720.93 28.88 720.93 29.15 720.93 28.57ZM720.93 28.57M1044.13 108.14C988.8 127.26 923.72 131.93 872.02 131.93C801.63 131.93 760.38 121.65 742.75 113.06C740.41 116.62 739.38 120.25 738.97 123.96C760.99 135.34 802.55 143.1 863.52 143.1C924.44 143.1 983.63 138.12 1041.27 118.2ZM1044.13 108.14M1048.47 28.89C1048.47 28.89 1045.39 34.23 1045.18 41.05C1045.18 43.98 1046.17 46.23 1047.43 48.19C1047.43 52.58 1047.86 56.78 1048.47 62.44C1048.92 65.95 1053.07 98.62 1053.28 103.44C1051.03 105.33 1047.7 107.16 1044.11 108.16C1043.14 109.73 1041.25 114.77 1041.25 117.81L1041.25 118.22C1051.95 114.5 1053.95 111.41 1053.95 111.41C1054.36 111.2 1055.53 105.53 1055.73 100.72L1055.73 93.8C1055.73 81.78 1052.61 65.22 1051.54 51.95L1055.22 41.05C1052.11 38.27 1048.47 33.55 1048.47 29.52ZM1048.47 28.89M1070.13 61.88C1070.13 67.17 1071.32 77.3 1072.6 87.78C1073.01 90.92 1073.21 94.49 1073.62 97.63C1076.85 121.17 1076.74 127.05 1076.79 129.92C1077.87 129.92 1078.79 119.92 1078.79 113.74C1078.63 104.24 1077.82 95.11 1075.66 78.97C1073.82 63.88 1072.6 45.83 1072.6 45.83C1071.57 45.83 1070.24 56.27 1070.13 61.88ZM1070.13 61.88M1223.76 59.1C1225.19 59.1 1226.58 60.25 1226.58 62.61C1226.58 63.04 1226.58 63.5 1226.47 64.08C1224.53 63.19 1221.76 62.35 1220.58 60.99C1221.7 59.36 1222.94 59.1 1223.76 59.1ZM1223.14 69C1218.53 73.83 1207.84 80.55 1207.84 80.96C1211.17 80.96 1218.23 78.55 1222.28 75.35C1223.86 74.1 1225.09 72.43 1226.01 70.69C1226.73 71.27 1227.3 71.89 1227.44 72.74C1227.44 72.74 1229.75 69.07 1229.75 67.54C1229.75 66.49 1229.14 65.71 1228.26 65.08C1229.28 61.68 1229.59 59.83 1229.59 58.27C1229.59 53.44 1227.39 52.18 1226.31 52.02C1224.73 52.02 1222.62 53.71 1220.69 56.96C1218.8 60.05 1218.17 62.5 1218.17 64.13C1218.28 65.39 1219.05 66.39 1220.12 67.18C1219.66 67.44 1219 67.54 1218.53 67.54C1216.44 67.54 1214.39 65.86 1214.28 62.25C1214.28 60.68 1214.75 58.68 1215.51 56.69C1219.3 50.5 1223.61 46.68 1227.5 46.68C1231.39 46.68 1232.72 50.24 1232.72 53.71C1232.72 54.6 1232.67 55.27 1232.56 55.54C1232.56 55.54 1232.61 56.74 1232.92 56.74C1233.59 56.74 1235.44 50.19 1235.44 45.47C1235.44 42 1234.81 39.39 1232.31 39.39C1228.56 39.39 1220.44 44.11 1213.62 57.89C1212.19 60.94 1211.06 64.19 1211.06 66.97C1211.06 70.16 1212.44 71.63 1215.11 71.63C1218.37 71.63 1221 68.6 1221.3 67.96C1221.86 68.33 1222.53 68.64 1223.14 69ZM1223.14 69M1226.53 103.25C1222.44 103.45 1219.16 109.95 1218.34 112.27C1217.73 114.56 1216.91 119.39 1216.7 122.75C1216.7 124.69 1217.83 126.05 1219.98 127.78C1210.76 135.33 1198.69 142.67 1185.17 150.64C1184.91 150.84 1184.81 151 1184.81 151.16C1184.81 151.31 1185.01 151.42 1185.42 151.42C1188.59 151.42 1203.5 146.03 1209.95 142.05C1214.45 139.31 1219.16 133.24 1221.83 128.83C1227.56 131.97 1236.56 134.28 1241.48 134.91L1244.97 124C1244.34 123.8 1244.66 123.91 1244.05 123.75L1245.73 120.08C1235.8 116.09 1230.62 110.38 1226.53 103.25ZM1225.36 110.8C1225.66 110.8 1225.61 110.8 1225.81 110.84C1226.58 114.88 1228.26 117.81 1229.91 120.02C1225.97 118.61 1222.33 116.88 1220.14 114.67C1221.47 112.52 1223.2 110.8 1225.36 110.8ZM1225.36 110.8M1546.56 114.9C1491.23 134.03 1426.15 138.7 1374.45 138.7C1304.06 138.7 1262.81 128.42 1245.18 119.82C1242.84 123.39 1241.81 127.01 1241.4 130.73C1263.42 142.1 1304.98 149.87 1365.95 149.87C1426.87 149.87 1486.06 144.89 1543.7 124.96ZM1546.56 114.9M1551.24 44.61C1550.16 44.61 1548.88 55 1548.77 60.88C1548.77 74.39 1553.17 98.3 1553.69 111.14C1552.52 112.3 1551.13 113.41 1546.63 114.92C1545.66 116.7 1543.75 121.53 1543.75 124.56L1543.75 124.98C1552.25 122 1554.3 119.48 1554.3 119.48C1554.82 118.64 1556.14 112.3 1556.55 108.11C1558.66 114.92 1563.05 124.05 1569.41 126.98C1569.41 126.98 1572.27 120.27 1573.3 116.08C1563.88 112.52 1557.58 100.88 1555.74 87.61C1553.44 70.88 1551.24 44.61 1551.24 44.61ZM1551.24 44.61M1874.52 111.14C1819.19 130.27 1754.12 134.94 1702.41 134.94C1632.02 134.94 1590.77 124.66 1573.15 116.06C1570.8 119.63 1569.77 123.25 1569.37 126.97C1591.38 138.35 1632.94 146.11 1693.91 146.11C1754.83 146.11 1814.02 141.13 1871.66 121.21ZM1874.52 111.14M1886.58 102.6C1886.58 97.77 1886.36 88.33 1881.86 81.21C1881.05 79.52 1878.58 76.58 1876.13 76.58C1872.5 76.58 1869.17 80.99 1867.33 86.24C1867.33 86.24 1865.78 91.06 1865.78 95.41C1865.78 96.52 1865.89 97.5 1866.1 98.39C1866.5 99.66 1868.35 104.06 1874.28 104.06C1879.21 104.06 1880.58 99.71 1881.66 95.25C1883.1 98.39 1884.11 101.75 1884.74 105.11C1883.3 106.94 1879.61 109.3 1874.55 111.14C1873.77 112.66 1871.83 117.38 1871.63 120.42L1871.67 121.21C1878.22 118.8 1884.38 114.81 1884.74 114.33C1885.24 113.97 1886.58 107.74 1886.58 102.6ZM1869.07 91.42C1870.24 89.6 1871.83 88.13 1873.83 88.13C1874.49 88.13 1875.21 88.28 1875.92 88.64L1874.64 94.1C1871.88 93.74 1870.14 92.63 1869.07 91.42ZM1839.99 68.1L1834.46 77.22C1829.19 72.6 1831.85 74.91 1826.52 70.3L1820.49 80.36L1829.49 88.22L1834.97 79.11C1840.3 83.72 1837.63 81.41 1842.91 86.02L1849 75.96ZM1839.99 68.1"/></svg><div class="roll" id="rollTop"><p>Human makes structure, and structure makes human. So when a structure is damaged, it can be given what a damaged body is given: a prosthetic. This project speculates an interpretive architectural sensing device. It gives a damaged earthen fragment a sense of touch, so it can feel the weather acting on it and write its own memoir, in data for the web and in light for whoever passes by.</p>
+<p><span data-cue="toe">The oldest prosthesis</span> we know of is a wooden toe, carved for a woman in ancient Egypt nearly three thousand years ago. <span data-cue="arfaja">In early Arabia</span>, 'Arfaja ibn As'ad lost his nose in battle and replaced it with one of silver; when the silver rotted, he made it of gold, the material his body could live with. <span data-cue="zahrawi">Al-Zahrawi, the great</span> surgeon of al-Andalus, carved artificial teeth from animal bone. <span data-cue="colomina">Beatriz Colomina</span> and Mark Wigley carry the idea into architecture: for them, every tool, ornament and building is a prosthesis that reshapes the body it serves. <span data-cue="woods">Lebbeus Woods</span> turned that prosthesis onto the wounded building itself. In besieged Sarajevo, he drew new structures fitted into the holes the war had torn, never hiding the damage and never restoring what had been there before.</p>
+<p>For most of their history, prostheses restored a shape. <span data-cue="hand">Today they can also sense</span>: a prosthetic hand can feel pressure and send it back to the body. Once a prosthesis senses, the body can record what is happening to it. <span data-cue="offenhuber">Dietmar Offenhuber</span> calls this autographic: a phenomenon that writes its own trace, so that the record and the event are the same thing. The idea is far older than its name. <span data-cue="labid">Fourteen centuries ago</span>, the Arab poet Labid ibn Rabi’a stood before the ruins of an abandoned camp and saw the torrents uncovering them like old writing whose pens keep renewing it. Weather was the pen and the ruin was the page.</p>
+<p><span data-cue="diwan">Diwan Khazaal, in Kuwait</span>, is that page today. Built of coral stone and mud brick around 1916, shelled in 1990 and 1991, then left exposed, it lost one of its towers in November 2018. The weather is still writing on it. Diwan Khazaal is the first fragment; the method is meant to extend to other damaged earthen buildings across West Asia.</p></div></div>
+  <div id="zone">
+    <div id="strip"></div>
+    <div id="card"><b id="cName"></b><i id="cSent"></i><span id="cSrc"></span></div>
+  </div>
+  <div id="wf" aria-label="Workflow"></div>
+  <div class="strip" id="bottom"><div class="roll" id="rollBottom" aria-hidden="true"><p>Human makes structure, and structure makes human. So when a structure is damaged, it can be given what a damaged body is given: a prosthetic. This project speculates an interpretive architectural sensing device. It gives a damaged earthen fragment a sense of touch, so it can feel the weather acting on it and write its own memoir, in data for the web and in light for whoever passes by.</p>
+<p><span data-cue="toe">The oldest prosthesis</span> we know of is a wooden toe, carved for a woman in ancient Egypt nearly three thousand years ago. <span data-cue="arfaja">In early Arabia</span>, 'Arfaja ibn As'ad lost his nose in battle and replaced it with one of silver; when the silver rotted, he made it of gold, the material his body could live with. <span data-cue="zahrawi">Al-Zahrawi, the great</span> surgeon of al-Andalus, carved artificial teeth from animal bone. <span data-cue="colomina">Beatriz Colomina</span> and Mark Wigley carry the idea into architecture: for them, every tool, ornament and building is a prosthesis that reshapes the body it serves. <span data-cue="woods">Lebbeus Woods</span> turned that prosthesis onto the wounded building itself. In besieged Sarajevo, he drew new structures fitted into the holes the war had torn, never hiding the damage and never restoring what had been there before.</p>
+<p>For most of their history, prostheses restored a shape. <span data-cue="hand">Today they can also sense</span>: a prosthetic hand can feel pressure and send it back to the body. Once a prosthesis senses, the body can record what is happening to it. <span data-cue="offenhuber">Dietmar Offenhuber</span> calls this autographic: a phenomenon that writes its own trace, so that the record and the event are the same thing. The idea is far older than its name. <span data-cue="labid">Fourteen centuries ago</span>, the Arab poet Labid ibn Rabi’a stood before the ruins of an abandoned camp and saw the torrents uncovering them like old writing whose pens keep renewing it. Weather was the pen and the ruin was the page.</p>
+<p><span data-cue="diwan">Diwan Khazaal, in Kuwait</span>, is that page today. Built of coral stone and mud brick around 1916, shelled in 1990 and 1991, then left exposed, it lost one of its towers in November 2018. The weather is still writing on it. Diwan Khazaal is the first fragment; the method is meant to extend to other damaged earthen buildings across West Asia.</p></div></div>
+</div>
+<canvas id="depth" aria-label="Depth estimate of Diwan Khazaal as a museum, shown as a cloud of points"></canvas>
+<div class="mde-date" id="date1"></div><div class="mde-date" id="date2"></div>
+<div id="hud"><kbd>space</kbd> play / pause · <kbd>R</kbd> restart · <kbd>←</kbd> <kbd>→</kbd> 5 s · <span id="clock"></span></div>
+<script src="js/depth-04.js"></script>
+<script src="js/depth-06.js"></script>
+<script src="js/content.js?v=2"></script>
+<script src="js/lib/three.min.js"></script>
+<script src="js/lib/GLTFLoader.js"></script>
+<script src="js/model.js?v=2"></script>
+<script src="js/verse-shape.js?v=2"></script>
+<script src="js/verse.js?v=2"></script>
+<script src="js/workflow.js?v=2"></script>
+<script src="js/storyboard.js?v=2"></script>
+<script src="js/diagram.js?v=2"></script>
+<script src="js/stagger.js?v=2"></script>
+<script src="js/more.js?v=2"></script>
+<script src="js/platform.js?v=2"></script>
+<script src="js/pages.js?v=2"></script>
+<script src="data/memoir-record.js"></script>
+<script src="js/memoir.js"></script>
+<script>const IMAGES = [{"src": "media/0-intro/bitmaps/01-01-wooden-toe-cairo.png", "cue": "toe", "name": "Cairo toe", "sentence": "Wood and leather toe, 950 to 710 BC, found on the mummy of Tabaketenmut.", "source": "Egyptian Museum, Cairo. Photo: Jon Bodsworth", "h": 1328.1, "short": true, "id": "01-wooden-toe-cairo"}, {"src": "media/0-intro/bitmaps/02-01b-cartonnage-toe-british-museum.png", "cue": "toe", "name": "Greville Chester toe", "sentence": "The other Egyptian toe, made of cartonnage.", "source": "British Museum. Photo: CaptMondo, CC BY 2.5", "h": 1273.4, "short": false, "id": "01b-cartonnage-toe-british-museum"}, {"src": "media/0-intro/bitmaps/03-02c-arfaja-hadith-arabic-only.png", "cue": "arfaja", "name": "Hadith of 'Arfaja", "sentence": "He took a nose of silver; it began to smell; he was told to take one of gold.", "source": "Sunan Abi Dawud 4232", "h": 1048.5, "short": true, "id": "02c-arfaja-hadith-arabic-only"}, {"src": "media/0-intro/bitmaps/04-02-arfaja-sunan-abi-dawud-manuscript-page.png", "cue": "arfaja", "name": "Sunan Abi Dawud", "sentence": "Title page of a manuscript of the book that carries the hadith.", "source": "Public domain, Wikimedia Commons", "h": 2664.9, "short": false, "id": "02-arfaja-sunan-abi-dawud-manuscript-page"}, {"src": "media/0-intro/bitmaps/05-03c-zahrawi-dental-instruments-from-chirurgia.png", "cue": "zahrawi", "name": "Al-Zahrawi, tooth scrapers", "sentence": "From a Latin printing of his surgery, at the chapter on tooth pain.", "source": "Wellcome Collection, CC BY 4.0", "h": 2138.7, "short": true, "id": "03c-zahrawi-dental-instruments-from-chirurgia"}, {"src": "media/0-intro/bitmaps/06-03d-zahrawi-surgery-treatise-arabic-manuscript.png", "cue": "zahrawi", "name": "Al-Zahrawi, the thirtieth treatise", "sentence": "An Arabic manuscript page of the surgery, with an instrument drawn in.", "source": "Public domain, Wikimedia Commons", "h": 2541.0, "short": false, "id": "03d-zahrawi-surgery-treatise-arabic-manuscript"}, {"src": "media/0-intro/bitmaps/07-03-zahrawi-instruments-gurlt-1893.png", "cue": "zahrawi", "name": "Al-Zahrawi, instruments", "sentence": "His instruments as redrawn by E. J. Gurlt in 1893.", "source": "Wellcome Collection, CC BY 4.0", "h": 1500.0, "short": false, "id": "03-zahrawi-instruments-gurlt-1893"}, {"src": "media/0-intro/bitmaps/08-03e-zahrawi-chirurgia-latin-page.png", "cue": "zahrawi", "name": "Chirurgia Albucasis", "sentence": "A page of a Latin manuscript of his surgery.", "source": "Wellcome Collection, CC BY 4.0", "h": 2773.2, "short": false, "id": "03e-zahrawi-chirurgia-latin-page"}, {"src": "media/0-intro/bitmaps/09-04-colomina-wigley-handaxe-illustration.png", "cue": "colomina", "name": "Hand axe", "sentence": "A tool as prosthesis.", "source": "Museum de Toulouse, CC BY-SA 4.0", "h": 1862.7, "short": true, "id": "04-colomina-wigley-handaxe-illustration"}, {"src": "media/0-intro/bitmaps/10-05-sarajevo-siege-shelling-destruction.png", "cue": "woods", "name": "Sarajevo under siege", "sentence": "A shelled building.", "source": "Photo: Christian Maréchal, CC BY 3.0", "h": 2741.8, "short": true, "id": "05-sarajevo-siege-shelling-destruction"}, {"src": "media/0-intro/bitmaps/11-05b-sarajevo-siege-shell-damage-downtown.png", "cue": "woods", "name": "Sarajevo under siege", "sentence": "A shell hole in a facade.", "source": "Photo: Christian Maréchal, CC BY 3.0", "h": 2794.0, "short": false, "id": "05b-sarajevo-siege-shell-damage-downtown"}, {"src": "media/0-intro/bitmaps/12-06-sensing-prosthetic-hand-MPL.png", "cue": "hand", "name": "Modular Prosthetic Limb", "sentence": "A prosthetic arm with sensors in its hand.", "source": "U.S. Navy photo, public domain", "h": 1242.0, "short": true, "id": "06-sensing-prosthetic-hand-MPL"}, {"src": "media/0-intro/bitmaps/13-07-autographic-tree-rings-illustration.png", "cue": "offenhuber", "name": "Tree rings", "sentence": "A trace that writes itself.", "source": "Photo: James St. John, CC BY 2.0", "h": 1237.7, "short": true, "id": "07-autographic-tree-rings-illustration"}, {"src": "media/0-intro/bitmaps/14-08b-labid-verse-8-arabic-only.png", "cue": "labid", "name": "Labid, Mu'allaqa, verse 8", "sentence": "The torrents uncover the ruins like writing whose pens renew it.", "source": "Arabic text: OpenITI", "h": 1048.5, "short": true, "id": "08b-labid-verse-8-arabic-only"}, {"src": "media/0-intro/bitmaps/15-09-diwan-01-khazal-era-desert-bw.png", "cue": "diwan", "name": "Diwan Khazaal", "sentence": "The house in the desert, in Sheikh Khaz'al's time.", "source": "Book scan, credit to log", "h": 1664.6, "short": true, "id": "09-diwan-01-khazal-era-desert-bw"}, {"src": "media/0-intro/bitmaps/16-09-diwan-02-museum-1958-morath-cropped.png", "cue": "diwan", "name": "Diwan Khazaal, 1958", "sentence": "As Kuwait's first national museum.", "source": "Book scan, credit to log", "h": 1370.3, "short": false, "id": "09-diwan-02-museum-1958-morath-cropped"}, {"src": "media/0-intro/bitmaps/17-09-diwan-04-museum-front-datsun.png", "cue": "diwan", "name": "Diwan Khazaal, museum years", "sentence": "The front of the museum.", "source": "Book scan, credit to log", "h": 1397.5, "short": false, "id": "09-diwan-04-museum-front-datsun"}, {"src": "media/0-intro/bitmaps/18-09-diwan-05-ruin-from-the-sand-zaman-2012.png", "cue": "diwan", "name": "Diwan Khazaal, 2012", "sentence": "The ruin from the sand.", "source": "Photo: Samira Akil Zaman, CC BY-NC-SA 2.0", "h": 1863.4, "short": false, "id": "09-diwan-05-ruin-from-the-sand-zaman-2012"}, {"src": "media/0-intro/bitmaps/19-09-diwan-06-ruin-courtyard-zaman-2012.png", "cue": "diwan", "name": "Diwan Khazaal, 2012", "sentence": "The courtyard in ruin.", "source": "Photo: Samira Akil Zaman, CC BY-NC-SA 2.0", "h": 1863.4, "short": false, "id": "09-diwan-06-ruin-courtyard-zaman-2012"}, {"src": "media/0-intro/bitmaps/20-09-diwan-07-ruin-tower-closeup-zaman-2012.png", "cue": "diwan", "name": "Diwan Khazaal, 2012", "sentence": "A tower before the fall of November 2018.", "source": "Photo: Samira Akil Zaman, CC BY-NC-SA 2.0", "h": 1863.4, "short": true, "id": "09-diwan-07-ruin-tower-closeup-zaman-2012"}];
+const WORDS = 370;
+let IMG_SPEED = 0;
+const TEXT_SPEED = 49.7;
+
+const REMOVED = ['02c-arfaja-hadith-arabic-only', '08b-labid-verse-8-arabic-only', '09-diwan-07-ruin-tower-closeup-zaman-2012'];
+let STRIP = 277.8;
+const ZONE_H = 524.4;
+const stage = document.getElementById('stage');
+const wf = document.getElementById('wf'); document.body.appendChild(wf);
+const rollTop = document.getElementById('rollTop'), rollBottom = document.getElementById('rollBottom');
+const strip = document.getElementById('strip'), card = document.getElementById('card');
+const cName = document.getElementById('cName'), cSent = document.getElementById('cSent'), cSrc = document.getElementById('cSrc');
+const clock = document.getElementById('clock');
+let H = 0, V, DURATION, schedule = [];
+
+let EXTRA = 0;
+function fit() {
+  const sc = innerWidth / 1920;
+  const extra = (innerHeight / sc - 1080) / 2;
+  stage.style.transform = `translate(0px, ${extra * sc}px) scale(${sc})`;
+  wf.style.transform = stage.style.transform;
+  STRIP = Math.max(0, 277.8 + extra);
+  const top = document.getElementById('top'), bottom = document.getElementById('bottom');
+  top.style.top = (-extra) + 'px'; top.style.height = STRIP + 'px'; bottom.style.height = STRIP + 'px';
+  EXTRA = extra;
+  if (H) layout();
+  try { if (wfOpen !== undefined && wfEl.rows.length) layoutWorkflow(wfOpen); } catch (e) {}
+}
+addEventListener('resize', fit); fit();
+
+const nameEl = document.getElementById('name'), NAME_GAP = 190;
+const SHEET_GAP = 120;
+function layout() {
+  const last = rollBottom.lastElementChild;
+  H = rollBottom.scrollHeight - parseFloat(getComputedStyle(last).marginBottom);
+  V = TEXT_SPEED;
+  schedule = IMAGES.filter(m => !REMOVED.includes(m.id)).map(m => ({m}));
+
+  strip.innerHTML = ''; let y = 0;
+  schedule.forEach(sc => {
+    const el = new Image(); el.src = sc.m.src; el.alt = sc.m.name; el.style.height = sc.m.h + 'px'; strip.appendChild(el);
+    sc.y = y; y += sc.m.h;
+  });
+
+  const WIN_H = 1080 + 2 * (STRIP - 277.8);
+  const textEnd = (H + 2*STRIP) / V;
+  SHEET_IN = (H + SHEET_GAP) / V;
+  SHEET_FULL = (H + SHEET_GAP + WIN_H) / V;
+  const imagesEnd = (H + SHEET_GAP + STRIP) / V;
+  IMG_SPEED = y / (imagesEnd - START_FADE);
+  COLUMN = y;
+
+  KNOTS = [[0, ZONE_H], [START_FADE, ZONE_H], [imagesEnd, y + ZONE_H]];
+  FLY_END = SHEET_FULL + FLY_SECONDS;
+  OUT_END = SECOND_MDE ? FLY_END - OVERLAP_SECONDS + OUT_SECONDS : FLY_END - MDE_CUT; STRIP_END = OUT_END + (SECOND_MDE ? STRIP_SECONDS : 0);
+  WF_START = STRIP_END + END_FADE;
+  DURATION = WF_START + OVERVIEW_SECONDS + WF_TOTAL;
+  TEXT_END = textEnd;
+}
+let TEXT_END = 0, COLUMN = 0, SHEET_IN = 0, SHEET_FULL = 0, FLY_END = 0;
+const START_FADE = 0.8;
+const DOT = 1.6;
+const DOT_26 = 1.25;
+const DOT_OLD = 0.9;
+const PIVOT = 3;
+const FLY_SECONDS = 20;
+const END_FADE = 0.8;
+let KNOTS = [];
+function risen(t) {
+  if (t <= KNOTS[0][0]) return KNOTS[0][1];
+  for (let i = 1; i < KNOTS.length; i++) if (t <= KNOTS[i][0]) {
+    const [t0, y0] = KNOTS[i-1], [t1, y1] = KNOTS[i];
+    return y0 + (y1 - y0) * (t - t0) / (t1 - t0);
+  }
+  return KNOTS[KNOTS.length-1][1];
+}
+
+const depthCanvas = document.getElementById('depth');
+let gl = null, glProg = null, glN = 0, glU = {}, PASS_Z = 20, KEPT = 0, MEDIAN_Z = 8;
+const TRACE_ON = false;
+const SECOND_MDE = true;
+const MDE_CUT = 2.5;
+const MDE_FADE = 4;
+const GROUND = 0x2D;
+const JITTER = 0;
+const EDGE_CUT = 1e9;
+
+let yaw = 0, pitch = 0, panX = 0, panY = 0;
+
+const CLOUDS = [], TRACE = {n: 0, buf: null};
+const OUT_SECONDS = 14;
+const STRIP_SECONDS = 0;
+const BLEND_FROM = 0.5;
+const BACK_FROM = 0.34;
+const MARK_SHAPE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 21.5 21.5'%3E%3Crect width='21.5' height='21.5'/%3E%3Cpath fill='%23fff' d='M10.74,21.13c-.97,0-1.77-.8-1.77-1.78,0-3.76-3.06-6.82-6.82-6.82-.98,0-1.78-.8-1.78-1.78s.8-1.78,1.78-1.78c3.76,0,6.82-3.06,6.82-6.82,0-.98.8-1.77,1.77-1.77s1.78.79,1.78,1.77c0,3.76,3.06,6.82,6.82,6.82.98,0,1.79.8,1.79,1.78s-.81,1.78-1.79,1.78c-3.76,0-6.82,3.06-6.82,6.82C12.52,20.33,11.72,21.13,10.74,21.13Z'/%3E%3C/svg%3E";
+const EDGE_GAIN = 0.9;
+const LINE_WIDTH = 0.25;
+const LINE_REST = [0x58, 0x58, 0x58];
+const LIGHT_R = 300;
+const light = {x: -4000, y: -4000, tx: -4000, ty: -4000};
+addEventListener('pointermove', e => { light.tx = e.clientX; light.ty = e.clientY; });
+document.documentElement.addEventListener('pointerleave', () => { light.tx = light.ty = -4000; });
+const INVERT_FROM = 0.45, INVERT_TO = 0.75;
+const FADE_SECONDS = 3;
+const OVERLAP_SECONDS = 6;
+const WHITE_FROM = 0.5;
+const IN_FROM = 0.02;
+const DOT2 = 0.3;
+const OUT_FROM = 0.3;
+let OUT_END = 0, STRIP_END = 0, cloudShown = -1;
+async function initDepth() {
+  const sets = [typeof DEPTH04 !== 'undefined' ? DEPTH04 : null, typeof DEPTH06 !== 'undefined' ? DEPTH06 : null];
+  if (!sets[0]) return;
+  const bin = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const built = [];
+  for (const D of sets) {
+    if (!D) continue;
+    const {w, h, f, zmin, zmax} = D;
+    const dq = new Uint16Array(bin(D.d).buffer);
+
+    const im = new Image(); im.src = D.img; await im.decode();
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, w, h);
+    const rgba = cx.getImageData(0, 0, w, h).data;
+    const Z = k => zmin + dq[k] / 65535 * (zmax - zmin);
+
+    const L = new Float32Array(w * h); for (let k = 0; k < w * h; k++) L[k] = 0.299 * rgba[4*k] + 0.587 * rgba[4*k+1] + 0.114 * rgba[4*k+2];
+    const edgeAt = (i, j) => { if (i < 1 || j < 1 || i > h - 2 || j > w - 2) return 0; const k = i * w + j;
+      const gx = L[k-w+1] + 2*L[k+1] + L[k+w+1] - L[k-w-1] - 2*L[k-1] - L[k+w-1], gy = L[k+w-1] + 2*L[k+w] + L[k+w+1] - L[k-w-1] - 2*L[k-w] - L[k-w+1];
+      return Math.min(255, Math.hypot(gx, gy) * EDGE_GAIN); };
+    let pos = new Float32Array(w * h * 3), col = new Uint8Array(w * h * 4), n = 0;
+    for (let i = 0, k = 0; i < h; i++) for (let j = 0; j < w; j++, k++) {
+      const z = Z(k);
+      const dmax = Math.max(j > 0 ? Math.abs(z - Z(k-1)) : 0, j < w-1 ? Math.abs(z - Z(k+1)) : 0, i > 0 ? Math.abs(z - Z(k-w)) : 0, i < h-1 ? Math.abs(z - Z(k+w)) : 0);
+      if (dmax > EDGE_CUT * z) continue;
+      const jx = (((j * 73856093) ^ (i * 19349663)) >>> 0) % 1000 / 1000 - 0.5, jy = (((j * 83492791) ^ (i * 2971215073)) >>> 0) % 1000 / 1000 - 0.5;
+      pos[3*n] = (j + 0.5 + jx * JITTER - w/2) / f * z; pos[3*n+1] = (i + 0.5 + jy * JITTER - h/2) / f * z; pos[3*n+2] = z;
+      col[4*n] = rgba[4*k]; col[4*n+1] = rgba[4*k+1]; col[4*n+2] = rgba[4*k+2]; col[4*n+3] = edgeAt(i, j); n++;
+    }
+    const sample = []; for (let k = 0; k < dq.length; k += 149) sample.push(dq[k]); sample.sort((a, b) => a - b);
+    built.push({D, n, pos: pos.subarray(0, 3*n), col: col.subarray(0, 4*n),
+      pass: zmin + sample[Math.floor(sample.length * 0.995)] / 65535 * (zmax - zmin) + 0.3});
+  }
+  gl = depthCanvas.getContext('webgl', {antialias: false, alpha: false});
+  if (!gl) return;
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  glProg = gl.createProgram();
+  gl.attachShader(glProg, sh(gl.VERTEX_SHADER, `
+    #define EDGE_LO 0.32
+    #define EDGE_HI 0.62
+    attribute vec3 aPos; attribute vec4 aCol4; uniform float uCam, uPt, uNear, uFar, uPivot, uWhite, uLightR, uInv, uLine, uCover; uniform vec3 uLineRest; uniform vec2 uScale, uPan, uLight, uHalf; uniform vec3 uBg; uniform mat3 uRot; varying vec3 vCol; varying float vSize;
+    void main() {
+      vec3 aCol = aCol4.rgb;
+      vec3 p = aPos - vec3(0.0, 0.0, uCam);
+      p = uRot * (p - vec3(0.0, 0.0, uPivot)) + vec3(uPan, uPivot);
+      float z = p.z;
+      if (z < uNear) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; }
+      gl_Position = vec4(p.x / z * uScale.x, -p.y / z * uScale.y, clamp((z - uNear) / (uFar - uNear), 0.0, 1.0) * 2.0 - 1.0, 1.0);
+      gl_PointSize = min(uPt * aPos.z / z, 96.0);
+      vSize = gl_PointSize;
+
+      float e = smoothstep(EDGE_LO, EDGE_HI, aCol4.a);
+      vec3 rest = mix(uBg * 0.82, vec3(0.369), e);
+      vec3 lit = mix(rest, vec3(1.0), e);
+
+      float ld = length((gl_Position.xy - uLight) * uHalf) / uLightR;
+      float lift = ld < 0.14 ? mix(1.0, 0.72, ld / 0.14) : ld < 0.32 ? mix(0.72, 0.42, (ld - 0.14) / 0.18) : ld < 0.52 ? mix(0.42, 0.2, (ld - 0.32) / 0.2) : ld < 0.74 ? mix(0.2, 0.07, (ld - 0.52) / 0.22) : ld < 1.0 ? mix(0.07, 0.0, (ld - 0.74) / 0.26) : 0.0;
+      vCol = mix(mix(aCol, vec3(1.0) - aCol, uInv), mix(rest, lit, lift), uWhite);
+      if (uLine > 0.5) { vCol = mix(uBg, mix(uLineRest, vec3(1.0), lift), uCover); vSize = 0.0; }
+    }`));
+  gl.attachShader(glProg, sh(gl.FRAGMENT_SHADER, `precision mediump float; varying vec3 vCol; varying float vSize; uniform float uAlpha; uniform sampler2D uMask;
+    void main() {
+
+      if (vSize > 5.0 && texture2D(uMask, gl_PointCoord).r < 0.5) discard;
+      gl_FragColor = vec4(vCol, uAlpha);
+    }`));
+  gl.linkProgram(glProg); gl.useProgram(glProg);
+  for (const c of built) {
+    c.pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, c.pb); gl.bufferData(gl.ARRAY_BUFFER, c.pos, gl.STATIC_DRAW);
+    c.cb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, c.cb); gl.bufferData(gl.ARRAY_BUFFER, c.col, gl.STATIC_DRAW);
+    c.pos = c.col = null; CLOUDS.push(c);
+  }
+
+  if (typeof TRACE06 !== 'undefined' && CLOUDS[1]) {
+    const D = CLOUDS[1].D, u = new Uint16Array(bin(TRACE06.d).buffer);
+    const P = k => { const x = u[k] / TRACE06.q, y = u[k+1] / TRACE06.q, z = D.zmin + u[k+2] / 65535 * (D.zmax - D.zmin); return [(x - D.w/2) / D.f * z, (y - D.h/2) / D.f * z, z]; };
+    let count = 0; for (let k = 0; k < u.length;) { const n = u[k]; count += n - 1 + u[k+1]; k += 2 + 3 * n; }
+    const arr = new Float32Array(count * 6); let o = 0; const put = k => { const p = P(k); arr[o++] = p[0]; arr[o++] = p[1]; arr[o++] = p[2]; };
+    for (let k = 0; k < u.length;) { const n = u[k], closed = u[k+1]; k += 2;
+      for (let m = 0; m < n - 1; m++) { put(k + 3*m); put(k + 3*m + 3); }
+      if (closed) { put(k + 3*(n-1)); put(k); }
+      k += 3 * n; }
+    TRACE.n = count * 2; TRACE.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TRACE.buf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+  }
+  glU.aPos = gl.getAttribLocation(glProg, 'aPos'); glU.aCol = gl.getAttribLocation(glProg, 'aCol4');
+  gl.enableVertexAttribArray(glU.aPos); gl.enableVertexAttribArray(glU.aCol);
+  ['uCam','uPt','uNear','uFar','uScale','uRot','uPivot','uPan','uWhite','uAlpha','uLight','uLightR','uHalf','uBg','uInv','uLine','uLineRest','uCover'].forEach(n => glU[n] = gl.getUniformLocation(glProg, n));
+  const mk = new Image(); mk.src = MARK_SHAPE; await mk.decode();
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mk);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(gl.getUniformLocation(glProg, 'uMask'), 0);
+  PASS_Z = CLOUDS[0].pass; gl.enable(gl.DEPTH_TEST);
+}
+
+const MDE_DATES = ['1957 to 1976', '2012'];
+const DATE_TONE = [{now: 0, want: 0, lum: 1}, {now: 1, want: 1, lum: 0}];
+let datePx = null;
+function measureDates(cw, ch, dpr, shown) {
+
+  ['date1', 'date2'].forEach((id, i) => {
+    const el = document.getElementById(id); if (+el.style.opacity < 0.02) return;
+    const r = el.getBoundingClientRect(), x = Math.max(0, Math.floor(r.left * dpr)), w = Math.min(cw - x, Math.ceil(r.width * dpr)), h = Math.min(ch, Math.ceil(r.height * dpr)), y = Math.max(0, Math.floor(ch - r.bottom * dpr));
+    if (w < 2 || h < 2) return;
+    if (!datePx || datePx.length < w * h * 4) datePx = new Uint8Array(w * h * 4);
+    gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, datePx);
+    let sum = 0, n = 0; for (let k = 0; k < w * h * 4; k += 28) { sum += 0.2126 * datePx[k] + 0.7152 * datePx[k+1] + 0.0722 * datePx[k+2]; n++; }
+    const lumNow = (sum / n / 255) * shown + 0.875 * (1 - shown), d = DATE_TONE[i]; d.lum += (lumNow - d.lum) * 0.06; const lum = d.lum;
+    if (lum < 0.47) d.want = 1; else if (lum > 0.57) d.want = 0;
+  });
+}
+function drawDates(t) {
+  const d1 = document.getElementById('date1'), d2 = document.getElementById('date2');
+  if (!d1.textContent) { d1.textContent = MDE_DATES[0]; d2.textContent = MDE_DATES[1]; }
+  const k = x => Math.max(0, Math.min(1, x)), cross = k((t - (FLY_END - OVERLAP_SECONDS)) / FADE_SECONDS);
+  const live = SECOND_MDE && CLOUDS.length > 1 && gl;
+  const sm = x => { x = k(x); return x * x * (3 - 2 * x); }, mixc = a => `rgb(${Math.round(0x2D + (0xCE - 0x2D) * a)},${Math.round(0x2D + (0xCE - 0x2D) * a)},${Math.round(0x2D + (0xC8 - 0x2D) * a)})`;
+  const fly = k((t - SHEET_FULL) / FLY_SECONDS), out = k((t - (FLY_END - OVERLAP_SECONDS)) / OUT_SECONDS);
+
+  DATE_TONE.forEach((d, i) => { d.now += (d.want - d.now) * 0.12; (i ? d2 : d1).style.color = mixc(d.now); });
+  d1.style.opacity = live ? k((t - SHEET_FULL) / 1.5) * (1 - k(cross * 2)) : 0;
+  d2.style.opacity = live ? k(cross * 2 - 1) * (1 - k((t - (OUT_END - MDE_FADE)) / MDE_FADE)) : 0;
+}
+function drawDepth(t) {
+  if (!gl || !CLOUDS.length || t < SHEET_IN) { depthCanvas.style.display = 'none'; return; }
+  const two = SECOND_MDE && CLOUDS.length > 1, after = t >= FLY_END;
+  if (after && !two) { depthCanvas.style.display = 'none'; return; }
+  const which = after ? 1 : 0;
+  if (which !== cloudShown) { if (cloudShown >= 0) yaw = pitch = panX = panY = 0; cloudShown = which; }
+  depthCanvas.style.display = 'block';
+  const scale = innerWidth / 1920;
+  const up = Math.min(innerHeight, (t - SHEET_IN) * V * scale);
+  depthCanvas.style.transform = `translateY(${innerHeight - up}px)`;
+  depthCanvas.style.opacity = SECOND_MDE ? (TRACE_ON ? 1 : 1 - Math.max(0, Math.min(1, (t - (OUT_END - MDE_FADE)) / MDE_FADE))) : 1 - Math.max(0, Math.min(1, (t - (FLY_END - MDE_CUT - MDE_FADE)) / MDE_FADE));
+  if (SECOND_MDE && !TRACE_ON && t >= OUT_END) { depthCanvas.style.display = 'none'; return; }
+  const dpr = Math.min(devicePixelRatio || 1, 2), cw = Math.round(innerWidth * dpr), ch = Math.round(innerHeight * dpr);
+  if (depthCanvas.width !== cw || depthCanvas.height !== ch) { depthCanvas.width = cw; depthCanvas.height = ch; }
+  gl.viewport(0, 0, cw, ch);
+  const A = cw / ch;
+  const fly = Math.max(0, Math.min(1, (t - SHEET_FULL) / FLY_SECONDS));
+  const out = Math.max(0, Math.min(1, (t - (FLY_END - OVERLAP_SECONDS)) / OUT_SECONDS)), eased = out * out * (3 - 2 * out);
+
+  const ivr = Math.max(0, Math.min(1, (fly - INVERT_FROM) / (INVERT_TO - INVERT_FROM))), INV = !SECOND_MDE ? 0 : after ? 1 : ivr * ivr * (3 - 2 * ivr);
+  const started = two && out > 0, white = Math.max(0, Math.min(1, (out - WHITE_FROM) / (1 - WHITE_FROM)));
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  gl.uniformMatrix3fv(glU.uRot, false, [cy, sy*sp, -sy*cp,  0, cp, sp,  sy, -cy*sp, cy*cp]);
+  gl.uniform1f(glU.uPivot, PIVOT); gl.uniform2f(glU.uPan, panX, panY); gl.uniform1f(glU.uNear, 0.05);
+
+  gl.clearColor(GROUND / 255, GROUND / 255, GROUND / 255, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+  const D0 = CLOUDS[0].D, MARK = Math.max(1.0, Math.max(2 / (D0.w / D0.f), 2 / (D0.h / D0.f * A)) / D0.f * cw / 2 * DOT);
+  light.x += (light.tx - light.x) * 0.14; light.y += (light.ty - light.y) * 0.14;
+  gl.uniform2f(glU.uLight, light.x / innerWidth * 2 - 1, 1 - light.y / innerHeight * 2); gl.uniform2f(glU.uHalf, innerWidth / 2, innerHeight / 2);
+  gl.uniform1f(glU.uLightR, LIGHT_R * innerWidth / 1440); gl.uniform3f(glU.uBg, 0x20 / 255, 0x1F / 255, 0x21 / 255);
+  const cloud = (c, cam, white, alpha, inv) => {
+    const {w, h, f, zmax} = c.D, S = Math.max(2 / (w / f), 2 / (h / f * A));
+    gl.uniform1f(glU.uCam, cam); gl.uniform1f(glU.uInv, inv); gl.uniform1f(glU.uWhite, white); gl.uniform1f(glU.uAlpha, alpha); gl.uniform1f(glU.uFar, zmax * 3.0);
+    gl.uniform2f(glU.uScale, S, S * A); gl.uniform1f(glU.uPt, MARK);
+    gl.bindBuffer(gl.ARRAY_BUFFER, c.pb); gl.vertexAttribPointer(glU.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, c.cb); gl.vertexAttribPointer(glU.aCol, 4, gl.UNSIGNED_BYTE, true, 0, 0);
+    gl.drawArrays(gl.POINTS, 0, c.n);
+  };
+  gl.disable(gl.BLEND);
+  gl.uniform1f(glU.uLine, 0);
+  const haveTrace = TRACE_ON && TRACE.n > 0, markAlpha = haveTrace ? 1 - white : 1;
+  if (started && markAlpha > 0.004) {
+    const a2 = Math.min(1, (t - (FLY_END - OVERLAP_SECONDS)) / FADE_SECONDS) * markAlpha;
+    if (a2 < 1) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
+    cloud(CLOUDS[1], CLOUDS[1].pass * BACK_FROM * (1 - eased), (haveTrace || !TRACE_ON) ? 0 : white, a2, INV);
+    gl.disable(gl.BLEND);
+  }
+  if (started && haveTrace && white > 0) {
+    const c = CLOUDS[1], {w, h, f, zmax} = c.D, S = Math.max(2 / (w / f), 2 / (h / f * A));
+
+    const cover = Math.max(0.2, Math.min(1, LINE_WIDTH * innerWidth / 1440 * dpr));
+    gl.uniform1f(glU.uLine, 1); gl.uniform3f(glU.uLineRest, LINE_REST[0] / 255, LINE_REST[1] / 255, LINE_REST[2] / 255);
+    gl.uniform1f(glU.uCam, c.pass * BACK_FROM * (1 - eased)); gl.uniform1f(glU.uWhite, 1); gl.uniform1f(glU.uInv, 0); gl.uniform1f(glU.uAlpha, 1); gl.uniform1f(glU.uCover, white * cover);
+    gl.uniform3f(glU.uBg, GROUND / 255, GROUND / 255, GROUND / 255);
+    gl.uniform1f(glU.uFar, zmax * 3.0); gl.uniform2f(glU.uScale, S, S * A);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    gl.bindBuffer(gl.ARRAY_BUFFER, TRACE.buf); gl.vertexAttribPointer(glU.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.disableVertexAttribArray(glU.aCol); gl.vertexAttrib4f(glU.aCol, 0, 0, 0, 1);
+    gl.drawArrays(gl.LINES, 0, TRACE.n);
+    gl.enableVertexAttribArray(glU.aCol); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.uniform1f(glU.uLine, 0);
+  }
+  if (!after) { gl.clear(gl.DEPTH_BUFFER_BIT); cloud(CLOUDS[0], fly * CLOUDS[0].pass, 0, 1, INV); }
+  measureDates(cw, ch, dpr, +depthCanvas.style.opacity);
+}
+
+let shown = null;
+function show(m, n) {
+  if (m === shown) return; shown = m;
+  if (!m) { card.style.opacity = 0; return; }
+  cName.textContent = m.name + ' -'; cSent.textContent = m.sentence + ' -'; cSrc.textContent = m.source;
+  card.style.background = n % 2 ? 'var(--green-b)' : 'var(--green-a)';
+  card.style.opacity = 1;
+}
+function render(t) {
+  const s = t * V;
+  rollBottom.style.transform = `translateY(${STRIP - s}px)`;
+  rollTop.style.transform = `translateY(${2*STRIP - s}px)`;
+  nameEl.style.transform = `translateY(${Math.min(0, 2*STRIP - s - NAME_GAP)}px)`;
+  drawWorkflow(t);
+  drawDepth(t); drawDates(t);
+  const r = risen(t);
+  strip.style.transform = `translateY(${ZONE_H - r}px)`;
+  let cur = null, n = -1;
+  const mid = r - ZONE_H / 2;
+  for (let i = 0; i < schedule.length; i++) if (mid >= schedule[i].y && mid < schedule[i].y + schedule[i].m.h) { cur = schedule[i].m; n = i; }
+
+  const fade = 1 - Math.max(0, Math.min(1, (r - COLUMN) / ZONE_H));
+  const fadeIn = Math.max(0, Math.min(1, t / START_FADE));
+  strip.style.opacity = Math.min(fade, fadeIn);
+  if (r >= COLUMN && schedule.length) { n = schedule.length - 1; cur = schedule[n].m; }
+  show(cur, n);
+  if (r >= COLUMN) { card.style.transition = 'none'; card.style.opacity = fade; }
+  else if (t < START_FADE) { card.style.transition = 'none'; card.style.opacity = fadeIn; }
+  else card.style.transition = '';
+  clock.textContent = `${schedule.length} images at ${IMG_SPEED.toFixed(0)} px a second, done at ${((H+STRIP)/V).toFixed(0)} s · depth full at ${SHEET_FULL.toFixed(0)} s, passed at ${FLY_END.toFixed(0)} s · text at ${V.toFixed(0)} px a second, done at ${TEXT_END.toFixed(0)} s · now ${t.toFixed(1)} s`;
+}
+let arrived = false;
+let t = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, prev = null;
+function frame(now) {
+
+  const inDepth = t >= SHEET_FULL && t < WF_START;
+  if (prev !== null && playing && !scrolled && now >= holdUntil && !inDepth && !Verse.busy) t = Math.min(DURATION, t + (now - prev)/1000);
+  depthCanvas.style.cursor = t >= SHEET_FULL ? (dragging ? 'grabbing' : 'grab') : 'default';
+  if (!back && t >= WF_START) arrived = true;
+  if (!back && arrived) t = Math.max(t, WF_START + 0.5);
+  prev = now; render(t); requestAnimationFrame(frame);
+}
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { if (scrolled) { scrolled = false; playing = true; } else playing = !playing; e.preventDefault(); }
+  else if (!arrived && (e.key === 'r' || e.key === 'R')) { t = 0; playing = true; }
+  else if (e.key === 'h' || e.key === 'H') { const hud = document.getElementById('hud'); hud.style.display = hud.style.display === 'block' ? 'none' : 'block'; }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { t = Math.min(DURATION, t + 5); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { t = Math.max(0, t - 5); e.preventDefault(); }
+});
+
+let lastY = null, holdUntil = 0, scrolled = false;
+const RESUME_AFTER = 1000;
+function follow(dyScreen) {
+  const scale = stage.getBoundingClientRect().width / 1920;
+  t = Math.max(0, Math.min(DURATION, t - (dyScreen / scale) / V));
+  holdUntil = performance.now() + RESUME_AFTER;
+  scrolled = true;
+}
+addEventListener('wheel', e => { follow(-e.deltaY); e.preventDefault(); }, {passive:false});
+
+let dragging = false, dragX = 0, dragY = 0;
+depthCanvas.addEventListener('pointerdown', e => { if (t >= SHEET_FULL) { dragging = true; dragX = e.clientX; dragY = e.clientY; depthCanvas.setPointerCapture(e.pointerId); } });
+depthCanvas.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - dragX, dy = e.clientY - dragY; dragX = e.clientX; dragY = e.clientY;
+  if (e.shiftKey) { panX += dx / innerWidth * PIVOT * 1.2; panY += dy / innerWidth * PIVOT * 1.2; }
+  else { yaw = Math.max(-1.4, Math.min(1.4, yaw - dx / innerWidth * 2.5)); pitch = Math.max(-1.2, Math.min(1.2, pitch - dy / innerWidth * 2.5)); }
+});
+const endDrag = () => dragging = false;
+depthCanvas.addEventListener('pointerup', endDrag); depthCanvas.addEventListener('pointercancel', endDrag);
+depthCanvas.addEventListener('dblclick', () => { yaw = pitch = panX = panY = 0; });
+addEventListener('touchstart', e => lastY = e.touches[0].clientY, {passive:true});
+addEventListener('touchmove', e => { follow(e.touches[0].clientY - lastY); lastY = e.touches[0].clientY; }, {passive:true});
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  buildWorkflow(); initDepth(); layout();
+  const q = new URLSearchParams(location.search); if (q.has('t')) { t = Math.min(parseFloat(q.get('t')), WF_START + 0.5); playing = false; }
+  requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>
