@@ -25,22 +25,40 @@ const MORE = [
     ["At-Turaif",
       "The nearest case in material and region: moisture, crack and tilt sensors on Najdi earthen buildings.",
       "It relates as monitoring of an earthen heritage site in Arabia. It differs in who it is for. The readings go to the conservation teams, and nothing is expressed on site."]]},
-  {key: 'plan', lines: ["Colloquium III", "Plan"], steps: [
-    ["Where it ends",
+  {key: 'plan', solo: true, lines: ["Thesis-Capstone", "Plan"], steps: [
+    ["One body of work",
+      "Two programs run side by side from January to May 2027. The thesis in Historic Preservation moves through its five studies, and the capstone in Computational Design Practices builds the prosthetic.",
+      "Choose a program above, or a phase in the timeline."],
+    ["Thesis II",
+      "The thesis follows its five studies in order: Fragment, Wound, Orthosis, Prosthesis, Memoir. The findings of each one feed the next.",
+      "They come together in one document, made of a Written Thesis and a Visual Thesis."],
+    ["Fragment",
+      "4 to 17 January. The site is documented through its four phases: residence, museum, post-war and current. The 3D model is developed, and the accounts of the social, political and environmental registers are gathered."],
+    ["Wound",
+      "18 to 31 January. Each wound is mapped on the 3D model and matched with an account, and what is unknown stays unknown. The revised outline is due on 25 January and the synopsis on the 28th, and the Mid Thesis Review is on the 29th."],
+    ["Orthosis",
+      "1 to 14 February. The study compares how earthen ruins have been frozen, by whom and why, with precedents in structural health monitoring and the question of state negligence."],
+    ["Prosthesis",
+      "15 February to 28 March. The histories of the sensors are traced, the prosthetic is drawn in relation to Diwan Khazaal, and the methodology of prosthetic preservation is written. The partial draft is due on 26 February and the full draft on 22 March."],
+    ["Memoir",
+      "29 March to 25 April. The data from the fragment is interpreted across the three registers, and becomes a methodology for interpreting historic ruins. The final review is in the week of 5 April."],
+    ["Compilation",
+      "26 April to 16 May. The Written Thesis and the Visual Thesis are brought together in one document, and joined with the capstone. The thesis is due on 30 April."],
+    ["Colloquium III",
       "Colloquium III concludes with a site-responsive installation: a working demonstrator of the contact module and adaptive structure, built at a scale set by the exhibition site and the time available, with its two reports running.",
       "The prototype is rebuilt as close to the designed contact module and adaptive structure as it can be."],
-    ["0. Wrap up the fall work",
-      "1 to 17 January. The review’s feedback is written down. The page is merged. The model is made source-accurate: the Diwan and the fragment rebuilt from the documented sources, each part marked as measured, traced or assumed. The scope is decided: site, scale, and which modules are built."],
-    ["1. Lock the design",
+    ["Wrap up the fall work",
+      "4 to 17 January. The review’s feedback is written down. The page is merged. The model is made source-accurate: the Diwan and the fragment rebuilt from the documented sources, each part marked as measured, traced or assumed. The scope is decided: site, scale, and which modules are built."],
+    ["Lock the design",
       "18 January to 7 February. The open joints are closed and the structure is checked for strength. Every part gets a material, a process and a real fastener. Long-lead parts are ordered and the wall sample is started, because it needs weeks to cure."],
-    ["2. Build the contact module",
+    ["Build the contact module",
       "8 February to 7 March. The contact module is printed and wired to the measured sensors. The calibration routine is built. The reporting platform is designed, and the model becomes one interactive artifact on the page."],
-    ["3. Build the adaptive structure",
+    ["Build the adaptive structure",
       "8 March to 11 April. The structure is fabricated and assembled at the chosen scale, with the processing and projection modules in their places. The three graphics are cast on a wall, and the readings run for several days."],
-    ["4. Complete and document",
+    ["Complete and document",
       "12 April to 2 May. The installation is designed for its site. The page is completed, with its drawings, photographs and film."],
-    ["5. Install",
-      "3 to 14 May. Install, rehearse, exhibit."]]},
+    ["Install",
+      "3 to 16 May. Install, rehearse, exhibit."]]},
   {key: 'references', lines: ["References"], steps: [
     ["References and bibliography",
       "A selection of what the project draws on, grouped by what it was used for. The list follows the project’s own structure: the idea of the prosthetic, the trace and the witness, the building, the damage, the sensing, the conservation it answers to, and the work it stands beside."],
@@ -96,10 +114,17 @@ const MODES = [['Modes of Design', [['Speculation', 'What a prosthetic could be 
 const TIES = [[0, 0, 0], [0, 1, 1], [0, 2, 2], [1, 0, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1], [1, 2, 2]];
 const PLACES = [['01-the-idea-of-a-tree-recorder-one', 'Vienna, since 2008. Image: mischer’traxler studio'], ['02-staubmarke-stuttgart', 'Staubmarke, Stuttgart, 2018. Image: Dietmar Offenhuber'],
   ['04-at-turaif-diriyah', 'At-Turaif, Diriyah. Photograph: Radosław Botev, CC BY 3.0 PL']];
-const PHASES = [['Wrap up the fall work', 0, 17, '1 to 17 January', 'A written scope, a merged page, and a model whose every part names its source'], ['Lock the design', 17, 38, '18 January to 7 February', 'A frozen model and a parts list'],
-  ['Build the contact module', 38, 66, '8 February to 7 March', 'A contact module reading on the wall sample, with both reports running'], ['Build the adaptive structure', 66, 101, '8 March to 11 April', 'The demonstrator standing and working'],
-  ['Complete and document', 101, 122, '12 April to 2 May', 'A complete page and an installation layout'], ['Install', 122, 134, '3 to 14 May', 'The site-responsive installation']];
-const MONTHS = [['January', 0], ['February', 31], ['March', 59], ['April', 90], ['May', 120]], DATED = [[17, 'Colloquium III begins'], [38, 'Design freeze'], [134, 'Installation']];
+const DAYS = 133;
+const PLANS = {
+  hp: {name: 'Thesis II', of: 'HP Thesis', first: 2, phases: [['Fragment', 0, 14, '4 to 17 January', 'Drawings, a developed 3D model, a dataset and a short report of the accounts'], ['Wound', 14, 28, '18 to 31 January', 'A completed dataset, a digital archive and an expanded report'],
+    ['Orthosis', 28, 42, '1 to 14 February', 'A visual atlas of the methods used to freeze earthen ruins'], ['Prosthesis', 42, 84, '15 February to 28 March', 'The methodology of prosthetic preservation, and drawings of the prosthetic at Diwan Khazaal'],
+    ['Memoir', 84, 112, '29 March to 25 April', 'A methodology for interpreting historic ruins'], ['Compilation', 112, 133, '26 April to 16 May', 'The Written Thesis and the Visual Thesis, in one document']],
+    dated: [[25, 'Mid Thesis Review, 29 January'], [53, 'Partial draft, 26 February'], [77, 'Full draft, 22 March'], [91, 'Final review, week of 5 April'], [116, 'Thesis due, 30 April']]},
+  cdp: {name: 'Colloquium III', of: 'CDP Capstone', first: 9, phases: [['Wrap up the fall work', 0, 14, '4 to 17 January', 'A written scope, a merged page, and a model whose every part names its source'], ['Lock the design', 14, 35, '18 January to 7 February', 'A frozen model and a parts list'],
+    ['Build the contact module', 35, 63, '8 February to 7 March', 'A contact module reading on the wall sample, with both reports running'], ['Build the adaptive structure', 63, 98, '8 March to 11 April', 'The demonstrator standing and working'],
+    ['Complete and document', 98, 119, '12 April to 2 May', 'A complete page and an installation layout'], ['Install', 119, 133, '3 to 16 May', 'The site-responsive installation']],
+    dated: [[14, 'Colloquium III begins'], [35, 'Design freeze'], [133, 'Installation']]}};
+const MONTHS = [['January', 0], ['February', 28], ['March', 56], ['April', 87], ['May', 117]];
 const ZW = 1285;
 const at = (x, y, w, h) => `style="left:${x}px;top:${y}px;width:${w}px;${h ? `height:${h}px` : ''}"`;
 const wires = (h, inner) => `<svg class="ws" viewBox="0 0 ${ZW} ${h}">${inner}</svg>`;
@@ -114,15 +139,17 @@ const DRAW = {
     return MODES.map(([head, cells], c) => `<div class="col" data-c="${c}"><h4 ${at(X[c], 0, 345)}>${head}</h4>${cells.map(([name, line], r) => `<div class="bx" ${at(X[c], Y(r) - ch / 2, 345, ch)}><span><b>${name}</b>${line}</span></div>`).join('')}</div>`).join('') + wires(h, v + m); },
   precedents: (h, n) => `<figure><figcaption>${esc(PLACES[n][1])}</figcaption><img src="media/5-precedents/${PLACES[n][0]}.jpg" alt=""></figure>`,
 
-  plan: h => { const px = d => d / 134 * ZW, IN = 10, top = 60, foot = h - 110, rh = (foot - 40 - top) / PHASES.length; let v = wire(`M0 34H${ZW}`);
-    MONTHS.forEach(([, d]) => { v += wire(`M${px(d) || 0.3} 12V34`, 'thin'); });
-    DATED.forEach(([d]) => { const x = Math.min(px(d), ZW - 0.3); v += wire(`M${x} 34V${foot}`, 'thin') + mark(x, foot) + mark(x, 34); });
-    return MONTHS.map(([m, d]) => `<em ${at(px(d) + IN, 7, 120)}>${m}</em>`).join('') +
-      PHASES.map(([name, a, b, when], i) => { const y = top + i * rh; return `<div class="ph" data-c="${i}"><strong ${at(px(a) + IN, y, 300)}>${name}</strong><div class="bar2" ${at(px(a), y + 23, px(b) - px(a), 35)}></div><em ${at(px(a) + IN, y + 62, 300)}>${when}</em></div>`; }).join('') +
-      DATED.map(([d, t], n) => `<em class="dated${n === 2 ? ' r' : ''}" ${n === 2 ? at(ZW - 300 - IN, foot - 35, 300) : at(px(d) + IN, foot - 35, 200)}>${t}</em>`).join('') + wires(h, v) + `<em class="ends" ${at(IN, h - 40, 400)}>Ends with</em><p class="ends" ${at(IN, h - 19, ZW - IN)}></p>`; },
+  plan: (h, n) => { const px = d => d / DAYS * ZW, IN = 10, UP = 80, both = n === 'both', foot = both ? h - 40 : h - 110;
+    let v = wire(`M0 ${UP - 26}H${ZW}`); MONTHS.forEach(([, d]) => { v += wire(`M${px(d) || 0.3} ${UP - 48}V${both ? foot : UP - 26}`, 'thin'); });
+    const top = `<nav ${at(0, 0, ZW, 22)}>${[['both', 'Both', 0], ['cdp', 'Colloquium III, CDP Capstone', 8], ['hp', 'Thesis II, HP Thesis', 1]].map(([k, s, to]) => `<button data-to="${to}"${k === n ? ' class="on"' : ''}>${s}</button>`).join('')}</nav>` + MONTHS.map(([m, d]) => `<em ${at(px(d) + IN, UP - 53, 120)}>${m}</em>`).join('');
+    const ph = ([name, a, b, when], i, first, y, lane) => `<div class="ph${lane ? ' lane' : ''}" data-c="${i}" data-to="${first + i}"><strong ${at(px(a), y, lane ? px(b) - px(a) - 8 : 300, lane ? 40 : 0)}><span>${name}</span></strong><div class="bar2" ${at(px(a), y + (lane ? 46 : 23), px(b) - px(a) - (lane ? 3 : 0), lane ? 60 : 35)}></div><em ${at(px(a), y + (lane ? 113 : 62), lane ? px(b) - px(a) - 8 : 300)}>${when}</em></div>`;
+    if (both) { const gap = (foot - UP) / 2; return wires(h, v) + top + ['hp', 'cdp'].map((k, r) => { const p = PLANS[k], y = UP + r * gap + 20; return `<h4 ${at(0, y, 600)}>${p.name}, ${p.of}</h4>` + p.phases.map((q, i) => ph(q, i, p.first, y + 50, true)).join(''); }).join(''); }
+    const p = PLANS[n], y0 = UP, rh = (foot - 50 - y0) / p.phases.length;
+    p.dated.forEach(([d]) => { const x = Math.min(px(d), ZW - 0.3); v += wire(`M${x} ${UP - 26}V${foot}`, 'thin') + mark(x, foot) + mark(x, UP - 26); });
+    return wires(h, v) + top + p.phases.map((q, i) => ph(q, i, p.first, y0 + i * rh)).join('') + p.dated.map(([d, s]) => d === DAYS ? `<em class="dated r" ${at(ZW - 300 - IN, foot - 35, 300)}>${s}</em>` : `<em class="dated" ${at(px(d) + IN, foot - 35, 125)}>${s}</em>`).join('') + `<em class="ends" ${at(IN, h - 40, 400)}>Ends with</em><p class="ends" ${at(IN, h - 19, ZW - IN)}></p>`; },
   references: () => `<div class="refs">${REFS.map(([g, list], i) => `<section data-c="${i}"><h4>${g}</h4>${list.map(r => `<p>${esc(r)}</p>`).join('')}</section>`).join('')}</div>`};
 
-const SHOWN = {framing: [{}, {fig: 'reversed'}], modes: [0, 1, 2, null].map(c => ({fig: 'modes', c})), precedents: PLACES.map((p, n) => ({fig: 'precedents', n})), plan: [null, 0, 1, 2, 3, 4, 5].map(c => ({fig: 'plan', c})), references: [null, 0, 1, 2, 3, 4, 5, 6].map(c => ({fig: 'references', c}))};
+const SHOWN = {framing: [{}, {fig: 'reversed'}], modes: [0, 1, 2, null].map(c => ({fig: 'modes', c})), precedents: PLACES.map((p, n) => ({fig: 'precedents', n})), plan: [{fig: 'plan', n: 'both', c: null}, ...['hp', 'cdp'].flatMap(n => [null, 0, 1, 2, 3, 4, 5].map(c => ({fig: 'plan', n, c})))], references: [null, 0, 1, 2, 3, 4, 5, 6].map(c => ({fig: 'references', c}))};
 const more = {open: null, step: -1, secs: [], mods: [], h: 0, wheel: 0, last: 0, free: 0};
 
 function buildMore() {
@@ -140,7 +167,7 @@ function drawMore(i) {
   const d = more.secs[i], z = d.querySelector('.zone'), h = z.clientHeight; if (z.dataset.h === String(h)) return; z.dataset.h = h; let last = null;
   z.innerHTML = ''; d.figs = SHOWN[MORE[i].key].map(s => {
     if (!s.fig) return null; const same = last && last.name === s.fig + (s.n ?? ''); if (same) return last.el;
-    const el = document.createElement('div'); el.className = 'set fig f-' + s.fig; el.innerHTML = DRAW[s.fig](h, s.n); el.querySelectorAll('.rim i').forEach(x => { x.innerHTML = `<svg viewBox="0 0 21.5 21.5"><path d="${STAR}"/></svg>`; }); z.appendChild(el); last = {name: s.fig + (s.n ?? ''), el}; return el;
+    const el = document.createElement('div'); el.className = 'set fig f-' + s.fig; el.innerHTML = DRAW[s.fig](h, s.n); el.addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) goMore(i, +b.dataset.to); }); el.querySelectorAll('.rim i').forEach(x => { x.innerHTML = `<svg viewBox="0 0 21.5 21.5"><path d="${STAR}"/></svg>`; }); z.appendChild(el); last = {name: s.fig + (s.n ?? ''), el}; return el;
   });
 }
 function placeMore() {
@@ -158,7 +185,7 @@ function showMore() {
   d.querySelectorAll('.fig').forEach(f => f.classList.toggle('on', f === el)); if (!el) return;
   const im = el.querySelector('img'); if (im) { const lay = () => { pack(el, ZW, el.clientHeight); dither(im, true); }; im.complete ? lay() : im.onload = lay; }
   el.querySelectorAll('[data-c]').forEach(x => { x.classList.toggle('now', s.c === +x.dataset.c); x.classList.toggle('aside', s.c != null && s.c !== +x.dataset.c); }); el.classList.toggle('part', s.c != null);
-  const end = el.querySelector('p.ends'); if (end) { const t = s.c == null ? PHASES[5][4] : PHASES[s.c][4]; if (end.textContent !== t) { end.style.opacity = 0; clearTimeout(more.end); more.end = setTimeout(() => { end.textContent = t; end.style.opacity = 1; }, 400); } }
+  const end = el.querySelector('p.ends'); if (end) { const t = PLANS[s.n].phases[s.c ?? 5][4]; if (end.textContent !== t) { end.style.opacity = 0; clearTimeout(more.end); more.end = setTimeout(() => { end.textContent = t; end.style.opacity = 1; }, 400); } }
 }
 
 const lead = document.createElement('canvas').getContext('2d');
@@ -171,8 +198,9 @@ function level2(d) {
 function goMore(i, k) {
   const fresh = more.open !== i; if (i === null) { stopTyping(); more.open = null; more.step = -1; return placeMore(); }
   k = Math.max(0, Math.min(MORE[i].steps.length - 1, k)); if (!fresh && k === more.step) return; stopTyping();
-  more.open = i; more.step = k; const d = more.secs[i]; if (fresh) { d.dataset.said = 0; placeMore(); } else showMore();
-  showWords(d, MORE[i].steps[k], fresh ? 900 : 150); level2(d); d.querySelector('.bar i').style.width = (k + 1) / MORE[i].steps.length * 100 + '%';
+  more.open = i; more.step = k; const d = more.secs[i], solo = MORE[i].solo; if (fresh) { d.dataset.said = 0; placeMore(); } else showMore();
+  if (solo) d.dataset.said = MORE[i].steps[k].from; showWords(d, MORE[i].steps[k], fresh ? 900 : 150);
+  if (solo) { d.querySelectorAll('.say').forEach(x => { if (!x.classList.contains('now')) x.style.display = 'none'; }); d.fit(); } level2(d); d.querySelector('.bar i').style.width = (k + 1) / MORE[i].steps.length * 100 + '%';
 }
 
 function stepMore(by) {
