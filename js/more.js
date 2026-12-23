@@ -61,7 +61,7 @@ const MORE = [
       "3 to 16 May. Install, rehearse, exhibit."]]},
   {key: 'references', lines: ["References"], steps: [
     ["References and bibliography",
-      "A selection of what the project draws on, grouped by what it was used for. The list follows the project’s own structure: the idea of the prosthetic, the trace and the witness, the building, the damage, the sensing, the conservation it answers to, and the work it stands beside."],
+      "A selection of what the project draws on, grouped by what it was used for. The list follows the project’s own structure: the idea of the prosthetic, the trace and the witness, the building, the damage, the sensing, and the conservation it responds to."],
     ["Prosthesis and speculation",
       "Where the idea of the prosthetic as something that makes a body, not mends one, comes from, and the kind of design this is."],
     ["Trace and witness",
@@ -73,9 +73,7 @@ const MORE = [
     ["Sensing buildings",
       "The lineage of each sensor, from its use in conservation and field science to the wall."],
     ["Conservation",
-      "The principles the prosthetic has to answer to: do not harm, be reversible, be told apart."],
-    ["Among others",
-      "The projects this one positions itself beside."]]}];
+      "The principles the prosthetic has to respond to: do not harm, be reversible, be told apart."]]}];
 const REFS = [
   ["Prosthesis and speculation", [
     "Colomina, Beatriz, and Mark Wigley. 2016. Are We Human? Notes on an Archaeology of Design. Lars Müller Publishers.",
@@ -99,13 +97,7 @@ const REFS = [
     "Zonno, G., R. Aguilar, R. Boroschek, and P. B. Lourenço. 2020. “Continuous Structural Monitoring of Adobe Buildings: Summary of a Three Years Experience in Peru.” SAHC 2020."]],
   ["Conservation", [
     "Aslan, Zaki. 1997. “Protective Structures for the Conservation and Presentation of Archaeological Sites.” Journal of Conservation and Museum Studies 3.",
-    "ICOMOS. 2003. Principles for the Analysis, Conservation and Structural Restoration of Architectural Heritage."]],
-  ["Among others", [
-    "Galla, Claire. 2026. “A Weathering Station: Autographic Comprehension of a Fog Layer.” GSAPP CDP.",
-    "Alsalem, Badriyah. 2025. “Resistant Atlas: Names of the Sun.” GSAPP CDP.",
-    "Yassur, Mika. 2026. “Projecting Topographies.” GSAPP CDP.",
-    "Duncan, Steven Dela Cruz. 2026. “In Defense of the Land.” GSAPP CDP.",
-    "Kurgan, Laura, and the Center for Spatial Research. “Conflict Urbanism: Aleppo.”"]]];
+    "ICOMOS. 2003. Principles for the Analysis, Conservation and Structural Restoration of Architectural Heritage."]]];
 
 const REVERSED = [['The damage function', 'From the weather to a predicted loss', ['The weather', 'An equation', 'Predicted loss'], 0], ['Prosthesis for Memoir', 'From the fragment back to the weather', ['The weather, as it was felt', 'A reading', 'The fragment\u2019s response'], 1]];
 const MODES = [['Modes of Design', [['Speculation', 'What a prosthetic could be if a damaged fragment could write its own memoir'], ['Experiential, poetic', 'On site the memoir is light, Report II'], ['Investigative, evidentiary', 'The platform, Report I, keeps the fragment\u2019s testimony']]],
@@ -139,8 +131,8 @@ const DRAW = {
     return MODES.map(([head, cells], c) => `<div class="col" data-c="${c}"><h4 ${at(X[c], 0, 345)}>${head}</h4>${cells.map(([name, line], r) => `<div class="bx" ${at(X[c], Y(r) - ch / 2, 345, ch)}><span><b>${name}</b>${line}</span></div>`).join('')}</div>`).join('') + wires(h, v + m); },
   precedents: (h, n) => `<figure><figcaption>${esc(PLACES[n][1])}</figcaption><img src="media/5-precedents/${PLACES[n][0]}.jpg" alt=""></figure>`,
 
-  plan: (h, n) => { const px = d => d / DAYS * ZW, IN = 10, UP = 80, both = n === 'both', foot = both ? h - 40 : h - 110;
-    let v = wire(`M0 ${UP - 26}H${ZW}`); MONTHS.forEach(([, d]) => { v += wire(`M${px(d) || 0.3} ${UP - 48}V${both ? foot : UP - 26}`, 'thin'); });
+  plan: (h, n) => { const px = d => d / DAYS * ZW, IN = 10, UP = 80 + Math.max(40, Math.min(100, h - 240 - 6 * 86)), both = n === 'both', foot = both ? h - 40 : h - 110;
+    let v = wire(`M0 ${UP - 26}H${ZW}`); MONTHS.forEach(([, d]) => { v += wire(`M${px(d) || 0.3} ${UP - 51}V${both && d ? foot : UP - 26}`, 'thin'); });
     const top = `<nav ${at(0, 0, ZW, 22)}>${[['both', 'Both', 0], ['cdp', 'Colloquium III, CDP Capstone', 8], ['hp', 'Thesis II, HP Thesis', 1]].map(([k, s, to]) => `<button data-to="${to}"${k === n ? ' class="on"' : ''}>${s}</button>`).join('')}</nav>` + MONTHS.map(([m, d]) => `<em ${at(px(d) + IN, UP - 53, 120)}>${m}</em>`).join('');
     const ph = ([name, a, b, when], i, first, y, lane) => `<div class="ph${lane ? ' lane' : ''}" data-c="${i}" data-to="${first + i}"><strong ${at(px(a), y, lane ? px(b) - px(a) - 8 : 300, lane ? 40 : 0)}><span>${name}</span></strong><div class="bar2" ${at(px(a), y + (lane ? 46 : 23), px(b) - px(a) - (lane ? 3 : 0), lane ? 60 : 35)}></div><em ${at(px(a), y + (lane ? 113 : 62), lane ? px(b) - px(a) - 8 : 300)}>${when}</em></div>`;
     if (both) { const gap = (foot - UP) / 2; return wires(h, v) + top + ['hp', 'cdp'].map((k, r) => { const p = PLANS[k], y = UP + r * gap + 20; return `<h4 ${at(0, y, 600)}>${p.name}, ${p.of}</h4>` + p.phases.map((q, i) => ph(q, i, p.first, y + 50, true)).join(''); }).join(''); }
@@ -149,7 +141,7 @@ const DRAW = {
     return wires(h, v) + top + p.phases.map((q, i) => ph(q, i, p.first, y0 + i * rh)).join('') + p.dated.map(([d, s]) => d === DAYS ? `<em class="dated r" ${at(ZW - 300 - IN, foot - 35, 300)}>${s}</em>` : `<em class="dated" ${at(px(d) + IN, foot - 35, 125)}>${s}</em>`).join('') + `<em class="ends" ${at(IN, h - 40, 400)}>Ends with</em><p class="ends" ${at(IN, h - 19, ZW - IN)}></p>`; },
   references: () => `<div class="refs">${REFS.map(([g, list], i) => `<section data-c="${i}"><h4>${g}</h4>${list.map(r => `<p>${esc(r)}</p>`).join('')}</section>`).join('')}</div>`};
 
-const SHOWN = {framing: [{}, {fig: 'reversed'}], modes: [0, 1, 2, null].map(c => ({fig: 'modes', c})), precedents: PLACES.map((p, n) => ({fig: 'precedents', n})), plan: [{fig: 'plan', n: 'both', c: null}, ...['hp', 'cdp'].flatMap(n => [null, 0, 1, 2, 3, 4, 5].map(c => ({fig: 'plan', n, c})))], references: [null, 0, 1, 2, 3, 4, 5, 6].map(c => ({fig: 'references', c}))};
+const SHOWN = {framing: [{}, {fig: 'reversed'}], modes: [0, 1, 2, null].map(c => ({fig: 'modes', c})), precedents: PLACES.map((p, n) => ({fig: 'precedents', n})), plan: [{fig: 'plan', n: 'both', c: null}, ...['hp', 'cdp'].flatMap(n => [null, 0, 1, 2, 3, 4, 5].map(c => ({fig: 'plan', n, c})))], references: [null, 0, 1, 2, 3, 4, 5].map(c => ({fig: 'references', c}))};
 const more = {open: null, step: -1, secs: [], mods: [], h: 0, wheel: 0, last: 0, free: 0};
 
 function buildMore() {
@@ -158,7 +150,7 @@ function buildMore() {
     s.steps = s.steps.map(([sub, ...paras]) => ({sub, says: paras.flatMap(p => sentences(p).map((t, n) => ({t, np: !n})))}));
     const d = document.createElement('div'); d.className = 'sec'; d.innerHTML = `<div class="words"><div class="in">${wordsHTML(s.steps)}</div></div><div class="rail"><b></b><i></i></div><div class="zone"></div><div class="bar"><i></i></div>`; box.appendChild(d); more.secs.push(d);
     d.fit = () => fitColumn(d, s.lines.length);
-    handleWords(d); const bar = d.querySelector('.bar'); bar.addEventListener('click', e => { const q = bar.getBoundingClientRect(); goMore(i, Math.floor((e.clientX - q.left) / q.width * s.steps.length)); });
+    handleWords(d); const bar = d.querySelector('.bar'); bar.addEventListener('click', e => { const q = bar.getBoundingClientRect(); goMore(i, stepAt(q, e.clientX, s.steps.length)); });
     const m = document.createElement('div'); m.className = 'mod' + (s.lines.length < 2 ? ' one' : ''); m.innerHTML = `<i></i><span>${s.lines.map(esc).join('<br>')}</span>`; m.addEventListener('click', () => { if (more.open !== i) goMore(i, 0); }); box.appendChild(m); more.mods.push(m);
   });
 }
@@ -200,7 +192,7 @@ function goMore(i, k) {
   k = Math.max(0, Math.min(MORE[i].steps.length - 1, k)); if (!fresh && k === more.step) return; stopTyping();
   more.open = i; more.step = k; const d = more.secs[i], solo = MORE[i].solo; if (fresh) { d.dataset.said = 0; placeMore(); } else showMore();
   if (solo) d.dataset.said = MORE[i].steps[k].from; showWords(d, MORE[i].steps[k], fresh ? 900 : 150);
-  if (solo) { d.querySelectorAll('.say').forEach(x => { if (!x.classList.contains('now')) x.style.display = 'none'; }); d.fit(); } level2(d); d.querySelector('.bar i').style.width = (k + 1) / MORE[i].steps.length * 100 + '%';
+  if (solo) { d.querySelectorAll('.say').forEach(x => { if (!x.classList.contains('now')) x.style.display = 'none'; }); d.fit(); } level2(d); d.querySelector('.bar').style.setProperty('--p', k / Math.max(1, MORE[i].steps.length - 1));
 }
 
 function stepMore(by) {

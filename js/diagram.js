@@ -120,7 +120,7 @@ function choose(k) {
 
 function explore(to) {
   if (typeof to !== 'string') { setView('narrative'); return jumpToStep(...to); }
-  wf.querySelectorAll('.cue').forEach(c => c.classList.toggle('on', c.dataset.go === to)); strayed = false; setView('brief'); if (Model.ready) Model.go(to);
+  wf.querySelectorAll('.cue').forEach(c => c.classList.toggle('on', c.dataset.go === to)); strayed = false; setView('brief'); showBrief(); if (Model.ready) Model.go(to);
 }
 function openDiagram() { showFlow(0); }
 

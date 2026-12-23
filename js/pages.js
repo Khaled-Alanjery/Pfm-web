@@ -15,9 +15,9 @@ function buildPages() {
   menu.addEventListener('click', e => { if (e.target.dataset.v) setView(e.target.dataset.v); else if (e.target.classList.contains('home')) home(); });
   wf.appendChild(menu);
   const page = (k, html, cls) => { const d = document.createElement('div'); d.className = 'page' + (cls ? ' ' + cls : ''); d.dataset.v = k; d.innerHTML = html; wf.appendChild(d); };
-  page('brief', `<h3>Brief</h3><div class="text">${PFM.briefBoard.map(p => `<p>${esc(p).replace(/\[\[(.+?)\|(.+?)\]\]/g, '<span class="cue" data-go="$2">$1</span>')}</p>`).join('')}</div><div class="view3d"></div><div class="hint">Click on dark text for visual context</div><div class="rim"><i></i><i></i><i></i><i></i></div>`);
+  page('brief', `<h3>Brief</h3><div class="text">${PFM.briefBoard.map(p => `<p>${p.split(/(\[\[.+?\]\])/).filter(Boolean).map(s => { const c = /^\[\[(.+?)\|(.+?)\]\]$/.exec(s), w = esc(c ? c[1] : s); return `<span${c ? ` class="cue" data-go="${c[2]}"` : ''} data-t="${w.replace(/"/g, '&quot;')}">${w}</span>`; }).join('')}</p>`).join('')}</div><div class="view3d"></div><div class="hint">Click on dark text for visual context</div><div class="rim"><i></i><i></i><i></i><i></i></div>`);
   wf.querySelector('.page[data-v="brief"] .text').addEventListener('click', e => {
-    const c = e.target.closest('.cue'); if (!c) return; const was = c.classList.contains('on');
+    if (e.currentTarget.querySelector('s')) return stopTyping(); const c = e.target.closest('.cue'); if (!c) return; const was = c.classList.contains('on');
     wf.querySelectorAll('.cue.on').forEach(x => x.classList.remove('on'));
     const back = was && strayed; strayed = false; c.classList.toggle('on', !was || back);
     Model.go(was && !back ? 'landing' : c.dataset.go);
@@ -66,6 +66,7 @@ function dropLaunch() { (launch.phase || []).forEach(clearTimeout); launch.busy 
 
 function setView(k, quiet) {
   if (k !== view) { if (view === 'storyboard') { dropStory(); boardRest(); } if (view === 'workflow') dropFlow(); dropLaunch(); }
+  if (k === 'brief' && (quiet || k !== view)) typeBrief();
   const held = !quiet && k !== view && /brief|model|narrative/.test(view), then = f => held ? setTimeout(() => { if (view === k) f(); }, 320) : f();
   view = k; wf.dataset.view = k; if (k !== 'narrative') standAt(null);
   if (k === 'narrative') { scrolled = true; makePhotos(); } else clearPhotos();
@@ -81,7 +82,7 @@ function setView(k, quiet) {
 function placePages() {
   const TOP = -EXTRA + M, BOT = 1080 + EXTRA - M;
   wf.querySelector('.menu').style.top = TOP + 'px';
-  wf.style.setProperty('--hair', Math.max(0.667, 1.5 * 1920 / wf.getBoundingClientRect().width / (devicePixelRatio || 1)) + 'px');
+  wf.style.setProperty('--fine', Math.max(0.5, 960 / wf.getBoundingClientRect().width)); wf.style.setProperty('--hair', Math.max(0.667, 1.5 * 1920 / wf.getBoundingClientRect().width / (devicePixelRatio || 1)) + 'px');
   wf.querySelectorAll('.page, .stand').forEach(d => { d.style.top = TOP + 'px'; d.style.height = (BOT - TOP) + 'px'; });
 
   const h = wf.querySelector('.page[data-v="brief"] h3'), c = document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(h).font;
@@ -95,6 +96,12 @@ function placePages() {
   const menu = wf.querySelector('.menu'); c.font = getComputedStyle(menu).font; const n = c.measureText('B'); if (n.fontBoundingBoxAscent) menu.style.marginTop = -((35 - n.fontBoundingBoxAscent - n.fontBoundingBoxDescent) / 2 + n.fontBoundingBoxAscent - n.actualBoundingBoxAscent) + 'px';
 }
 
+function typeBrief() {
+  const all = [...wf.querySelectorAll('.page[data-v="brief"] [data-t]')]; stopTyping(); write(all, 0); clearInterval(typeBrief.wait);
+  const go = () => { if (view !== 'brief') { clearInterval(typeBrief.wait); return write(all, Infinity); } if (back || !wf.classList.contains('on')) return; clearInterval(typeBrief.wait); type(all, 800, 6); };
+  typeBrief.wait = setInterval(go, 60);
+}
+function showBrief() { clearInterval(typeBrief.wait); stopTyping(); write([...wf.querySelectorAll('.page[data-v="brief"] [data-t]')], Infinity); }
 function openBrief() {
   const page = wf.querySelector('.page[data-v="brief"]'), el = page.querySelector('.view3d'), hint = page.querySelector('.hint'), on = wf.querySelector('.cue.on');
   const show = () => { Model.guide(el); if (on) Model.go(on.dataset.go, true); };

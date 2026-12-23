@@ -133,7 +133,7 @@ function buildWorkflow() {
     d.querySelectorAll('img[data-scan]').forEach(plan);
     handleWords(d);
     const bar = d.querySelector('.bar');
-    bar.addEventListener('click', e => { const q = bar.getBoundingClientRect(); jumpToStep(i, Math.min(r.steps.length - 1, Math.floor((e.clientX - q.left) / q.width * r.steps.length))); });
+    bar.addEventListener('click', e => { const q = bar.getBoundingClientRect(); jumpToStep(i, stepAt(q, e.clientX, r.steps.length)); });
     wfEl.rows.push(d);
     const m = mk('mod', `<i></i><span>${r.lines.map(esc).join('<br>')}</span>`);
     m.addEventListener('click', () => { if (wfOpen !== i) clearPhotos(() => jumpToStep(i, 0)); });
@@ -181,6 +181,7 @@ function markDates(d) {
     });
   });
 }
+const stepAt = (q, x, n) => Math.round(Math.max(0, Math.min(1, ((x - q.left) / q.width * 275 - 11) / 253)) * (n - 1));
 let typing = null;
 function write(els, upto) {
   let left = upto;
@@ -191,9 +192,9 @@ function write(els, upto) {
   });
 }
 function stopTyping() { if (!typing) return; cancelAnimationFrame(typing.raf); write(typing.els, Infinity); typing = null; }
-function type(els, wait) {
+function type(els, wait, over = 4) {
   stopTyping();
-  const total = els.reduce((a, x) => a + x.dataset.t.length, 0), rate = Math.max(70, total / 4), from = performance.now() + wait;
+  const total = els.reduce((a, x) => a + x.dataset.t.length, 0), rate = Math.max(70, total / over), from = performance.now() + wait;
   write(els, 0);
   const tick = now => {
     const n = Math.floor(Math.max(0, now - from) / 1000 * rate);
@@ -341,5 +342,5 @@ function drawWorkflow(t) {
   const from = sets.findIndex(el => el.classList.contains('on')), above = n => /^media\/aerial\//.test((r.steps[n] || {}).pic || '');
   d.querySelector('.zone').classList.toggle('melt', above(from) && above(k));
   sets.forEach((el, n) => el.classList.toggle('on', n === k));
-  d.querySelector('.bar i').style.width = (k + 1) / r.steps.length * 100 + '%';
+  d.querySelector('.bar').style.setProperty('--p', k / Math.max(1, r.steps.length - 1));
 }

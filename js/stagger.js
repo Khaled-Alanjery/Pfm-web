@@ -25,12 +25,12 @@ function jumpMark() {
   go(); LAID.jump = setInterval(go, 1000 / jumps);
 }
 function layPhotos() {
-  if (LAID.on || LAID.busy) return; LAID.on = true; makePhotos(); jumpMark(); lay('.lay span').textContent = 'Clear';
+  if (LAID.on || LAID.busy) return; LAID.on = true; makePhotos(); lay('.lay').classList.add('up'); jumpMark(); setTimeout(() => { if (LAID.on) lay('.lay span').textContent = 'Clear'; }, 350);
   LAID.busy = setTimeout(() => { LAID.busy = 0; if (!LAID.on) return; placePhotos(); [...lay('.laid').children].forEach((s, i) => s.style.transitionDelay = i * LAID.step + 's'); lay('.laid').classList.add('on'); }, 1000);
 }
 
 function clearPhotos(then) {
-  if (!LAID.on) return then && then(); LAID.on = false; clearTimeout(LAID.busy); LAID.busy = 0; clearInterval(LAID.jump); const b = lay('.lay'); b.style.left = b.style.top = ''; b.lastChild.textContent = 'Visualize';
+  if (!LAID.on) return then && then(); LAID.on = false; clearTimeout(LAID.busy); LAID.busy = 0; clearInterval(LAID.jump); const b = lay('.lay'); b.style.left = b.style.top = ''; b.lastChild.textContent = 'Visualize'; b.classList.remove('up');
   const shots = [...lay('.laid').children], up = lay('.laid').classList.contains('on'); shots.forEach((s, i) => s.style.transitionDelay = (shots.length - 1 - i) * LAID.out + 's'); lay('.laid').classList.remove('on');
   if (then) setTimeout(then, up ? shots.length * LAID.out * 1000 : 0);
 }

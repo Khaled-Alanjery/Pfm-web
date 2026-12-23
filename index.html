@@ -33,12 +33,23 @@ html,body { margin:0; height:100%; background:var(--paper); overflow:hidden; }
 .mde-date { position:fixed; top:50%; transform:translateY(-50%); z-index:2; font-family:var(--font); font-weight:400; font-size:calc(50 / 1920 * 100vw); line-height:1.2; letter-spacing:-0.05em; color:#2D2D2D; opacity:0; pointer-events:none; white-space:nowrap; }
 #date1 { left:calc(28.4 / 1920 * 100vw); }
 #date2 { left:calc(28.4 / 1920 * 100vw); }
+#way { --u:calc(100vw / 1920); position:fixed; left:0; top:0; width:0; height:0; z-index:2; pointer-events:none; }
+#way > * { position:absolute; left:0; top:0; opacity:0; -webkit-backdrop-filter:var(--turn); backdrop-filter:var(--turn); --turn:blur(calc(9 * var(--u))) grayscale(1) invert(1) contrast(24) contrast(.63); }
+#way u { left:calc(-38 * var(--u)); top:calc(-30 * var(--u)); width:calc(76 * var(--u)); height:calc(460 * var(--u)); --turn:blur(calc(8 * var(--u))); --soft:linear-gradient(to right, transparent, #000 35%, #000 65%, transparent), linear-gradient(transparent, #000 12%, #000 88%, transparent); -webkit-mask:var(--soft); -webkit-mask-composite:source-in; mask:var(--soft); mask-composite:intersect; }
+#way span { left:calc(-14.175 * var(--u)); width:calc(28.35 * var(--u)); height:calc(160 * var(--u)); -webkit-mask:var(--word) center / 100% 100% no-repeat; mask:var(--word) center / 100% 100% no-repeat; }
+#way b { width:1px; height:calc(200 * var(--u)); }
+#way i, #way em { width:40px; height:40px; }
+#way i { --turn:blur(2.5px) grayscale(1) invert(1) contrast(24) contrast(.63); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21.5 21.5'%3E%3Cpath fill='%232D2D2D' d='M10.74,21.13c-.97,0-1.77-.8-1.77-1.78,0-3.76-3.06-6.82-6.82-6.82-.98,0-1.78-.8-1.78-1.78s.8-1.78,1.78-1.78c3.76,0,6.82-3.06,6.82-6.82,0-.98.8-1.77,1.77-1.77s1.78.79,1.78,1.77c0,3.76,3.06,6.82,6.82,6.82.98,0,1.79.8,1.79,1.78s-.81,1.78-1.79,1.78c-3.76,0-6.82,3.06-6.82,6.82C12.52,20.33,11.72,21.13,10.74,21.13Z'/%3E%3C/svg%3E") center / 40px 40px no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21.5 21.5'%3E%3Cpath fill='%232D2D2D' d='M10.74,21.13c-.97,0-1.77-.8-1.77-1.78,0-3.76-3.06-6.82-6.82-6.82-.98,0-1.78-.8-1.78-1.78s.8-1.78,1.78-1.78c3.76,0,6.82-3.06,6.82-6.82,0-.98.8-1.77,1.77-1.77s1.78.79,1.78,1.77c0,3.76,3.06,6.82,6.82,6.82.98,0,1.79.8,1.79,1.78s-.81,1.78-1.79,1.78c-3.76,0-6.82,3.06-6.82,6.82C12.52,20.33,11.72,21.13,10.74,21.13Z'/%3E%3C/svg%3E") center / 40px 40px no-repeat; }
+#way em { --turn:blur(20px) grayscale(1) contrast(24) contrast(.63); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.34375 -1.34375 24.1875 24.1875'%3E%3Cpath fill='%23000' stroke='%23000' stroke-width='1.344' stroke-linejoin='round' d='M10.74,21.13c-.97,0-1.77-.8-1.77-1.78,0-3.76-3.06-6.82-6.82-6.82-.98,0-1.78-.8-1.78-1.78s.8-1.78,1.78-1.78c3.76,0,6.82-3.06,6.82-6.82,0-.98.8-1.77,1.77-1.77s1.78.79,1.78,1.77c0,3.76,3.06,6.82,6.82,6.82.98,0,1.79.8,1.79,1.78s-.81,1.78-1.79,1.78c-3.76,0-6.82,3.06-6.82,6.82C12.52,20.33,11.72,21.13,10.74,21.13Z'/%3E%3C/svg%3E") center / 40px 40px no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.34375 -1.34375 24.1875 24.1875'%3E%3Cpath fill='%23000' stroke='%23000' stroke-width='1.344' stroke-linejoin='round' d='M10.74,21.13c-.97,0-1.77-.8-1.77-1.78,0-3.76-3.06-6.82-6.82-6.82-.98,0-1.78-.8-1.78-1.78s.8-1.78,1.78-1.78c3.76,0,6.82-3.06,6.82-6.82,0-.98.8-1.77,1.77-1.77s1.78.79,1.78,1.77c0,3.76,3.06,6.82,6.82,6.82.98,0,1.79.8,1.79,1.78s-.81,1.78-1.79,1.78c-3.76,0-6.82,3.06-6.82,6.82C12.52,20.33,11.72,21.13,10.74,21.13Z'/%3E%3C/svg%3E") center / 40px 40px no-repeat; }
+#way.low, #way.flat { z-index:4; } #way.low > *, #way.flat > * { -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--ink); } #way.low u, #way.flat u, #way.flat em { display:none; } #way.low em { background:var(--paper); } #way.low span, #way.low b, #way.low i { background:#8b8c8a; }
+#way.flat > * { -webkit-mask:none; mask:none; } #way.flat b { width:calc(200 * var(--u)); height:1px; } #way.flat i { background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-.25 -.25 22 22'%3E%3Cpath fill='%23CECEC8' stroke='%232D2D2D' stroke-width='.5' stroke-linejoin='round' d='M10.74,21.13c-.97,0-1.77-.8-1.77-1.78,0-3.76-3.06-6.82-6.82-6.82-.98,0-1.78-.8-1.78-1.78s.8-1.78,1.78-1.78c3.76,0,6.82-3.06,6.82-6.82,0-.98.8-1.77,1.77-1.77s1.78.79,1.78,1.77c0,3.76,3.06,6.82,6.82,6.82.98,0,1.79.8,1.79,1.78s-.81,1.78-1.79,1.78c-3.76,0-6.82,3.06-6.82,6.82C12.52,20.33,11.72,21.13,10.74,21.13Z'/%3E%3C/svg%3E") center / 40px 40px no-repeat; }
+#way.flat span, .cut { left:auto; right:0; width:auto; height:auto; white-space:nowrap; background:none; color:#8b8c8a; font:400 calc(22 * 100vw / 1920)/1.36 var(--font); letter-spacing:-0.02em; } #way.flat span::before { content:attr(data-w); } .cut { position:absolute; visibility:hidden; } .cut i { display:inline-block; width:0; height:0; }
 #end text { font-family:var(--font); font-size:28px; letter-spacing:-0.05em; fill:var(--ink); }
 #depth { position:fixed; left:0; top:0; width:100vw; height:100vh; display:none; will-change:transform; }
 #hud { display:none; z-index:5; position:fixed; left:12px; bottom:10px; font:12px/1.4 -apple-system, Helvetica, Arial, sans-serif; color:#777; background:var(--paper); padding:2px 6px; }
 #hud kbd { border:1px solid #666; padding:0 4px; border-radius:3px; }
 </style>
-<link rel="stylesheet" href="css/workflow.css?v=4">
+<link rel="stylesheet" href="css/workflow.css?v=9">
 </head>
 <body>
 <div id="stage" role="img" aria-label="Intro: the brief rolls upward past a strip of black and white images">
@@ -58,6 +69,7 @@ html,body { margin:0; height:100%; background:var(--paper); overflow:hidden; }
 </div>
 <canvas id="depth" aria-label="Depth estimate of Diwan Khazaal as a museum, shown as a cloud of points"></canvas>
 <div class="mde-date" id="date1"></div><div class="mde-date" id="date2"></div>
+<div id="way" aria-hidden="true"><u></u><b></b><em></em><i></i><span data-w="Keep scrolling"></span><span data-w="Scroll further"></span></div>
 <div id="hud"><kbd>space</kbd> play / pause · <kbd>R</kbd> restart · <kbd>←</kbd> <kbd>→</kbd> 5 s · <span id="clock"></span></div>
 <script src="js/depth-04.js"></script>
 <script src="js/depth-06.js"></script>
@@ -67,13 +79,13 @@ html,body { margin:0; height:100%; background:var(--paper); overflow:hidden; }
 <script src="js/model.js?v=2"></script>
 <script src="js/verse-shape.js?v=2"></script>
 <script src="js/verse.js?v=2"></script>
-<script src="js/workflow.js?v=2"></script>
+<script src="js/workflow.js?v=3"></script>
 <script src="js/storyboard.js?v=2"></script>
-<script src="js/diagram.js?v=2"></script>
-<script src="js/stagger.js?v=2"></script>
-<script src="js/more.js?v=4"></script>
+<script src="js/diagram.js?v=3"></script>
+<script src="js/stagger.js?v=3"></script>
+<script src="js/more.js?v=8"></script>
 <script src="js/platform.js?v=2"></script>
-<script src="js/pages.js?v=2"></script>
+<script src="js/pages.js?v=3"></script>
 <script src="data/memoir-record.js"></script>
 <script src="js/memoir.js"></script>
 <script>const IMAGES = [{"src": "media/0-intro/bitmaps/01-01-wooden-toe-cairo.png", "cue": "toe", "name": "Cairo toe", "sentence": "Wood and leather toe, 950 to 710 BC, found on the mummy of Tabaketenmut.", "source": "Egyptian Museum, Cairo. Photo: Jon Bodsworth", "h": 1328.1, "short": true, "id": "01-wooden-toe-cairo"}, {"src": "media/0-intro/bitmaps/02-01b-cartonnage-toe-british-museum.png", "cue": "toe", "name": "Greville Chester toe", "sentence": "The other Egyptian toe, made of cartonnage.", "source": "British Museum. Photo: CaptMondo, CC BY 2.5", "h": 1273.4, "short": false, "id": "01b-cartonnage-toe-british-museum"}, {"src": "media/0-intro/bitmaps/03-02c-arfaja-hadith-arabic-only.png", "cue": "arfaja", "name": "Hadith of 'Arfaja", "sentence": "He took a nose of silver; it began to smell; he was told to take one of gold.", "source": "Sunan Abi Dawud 4232", "h": 1048.5, "short": true, "id": "02c-arfaja-hadith-arabic-only"}, {"src": "media/0-intro/bitmaps/04-02-arfaja-sunan-abi-dawud-manuscript-page.png", "cue": "arfaja", "name": "Sunan Abi Dawud", "sentence": "Title page of a manuscript of the book that carries the hadith.", "source": "Public domain, Wikimedia Commons", "h": 2664.9, "short": false, "id": "02-arfaja-sunan-abi-dawud-manuscript-page"}, {"src": "media/0-intro/bitmaps/05-03c-zahrawi-dental-instruments-from-chirurgia.png", "cue": "zahrawi", "name": "Al-Zahrawi, tooth scrapers", "sentence": "From a Latin printing of his surgery, at the chapter on tooth pain.", "source": "Wellcome Collection, CC BY 4.0", "h": 2138.7, "short": true, "id": "03c-zahrawi-dental-instruments-from-chirurgia"}, {"src": "media/0-intro/bitmaps/06-03d-zahrawi-surgery-treatise-arabic-manuscript.png", "cue": "zahrawi", "name": "Al-Zahrawi, the thirtieth treatise", "sentence": "An Arabic manuscript page of the surgery, with an instrument drawn in.", "source": "Public domain, Wikimedia Commons", "h": 2541.0, "short": false, "id": "03d-zahrawi-surgery-treatise-arabic-manuscript"}, {"src": "media/0-intro/bitmaps/07-03-zahrawi-instruments-gurlt-1893.png", "cue": "zahrawi", "name": "Al-Zahrawi, instruments", "sentence": "His instruments as redrawn by E. J. Gurlt in 1893.", "source": "Wellcome Collection, CC BY 4.0", "h": 1500.0, "short": false, "id": "03-zahrawi-instruments-gurlt-1893"}, {"src": "media/0-intro/bitmaps/08-03e-zahrawi-chirurgia-latin-page.png", "cue": "zahrawi", "name": "Chirurgia Albucasis", "sentence": "A page of a Latin manuscript of his surgery.", "source": "Wellcome Collection, CC BY 4.0", "h": 2773.2, "short": false, "id": "03e-zahrawi-chirurgia-latin-page"}, {"src": "media/0-intro/bitmaps/09-04-colomina-wigley-handaxe-illustration.png", "cue": "colomina", "name": "Hand axe", "sentence": "A tool as prosthesis.", "source": "Museum de Toulouse, CC BY-SA 4.0", "h": 1862.7, "short": true, "id": "04-colomina-wigley-handaxe-illustration"}, {"src": "media/0-intro/bitmaps/10-05-sarajevo-siege-shelling-destruction.png", "cue": "woods", "name": "Sarajevo under siege", "sentence": "A shelled building.", "source": "Photo: Christian Maréchal, CC BY 3.0", "h": 2741.8, "short": true, "id": "05-sarajevo-siege-shelling-destruction"}, {"src": "media/0-intro/bitmaps/11-05b-sarajevo-siege-shell-damage-downtown.png", "cue": "woods", "name": "Sarajevo under siege", "sentence": "A shell hole in a facade.", "source": "Photo: Christian Maréchal, CC BY 3.0", "h": 2794.0, "short": false, "id": "05b-sarajevo-siege-shell-damage-downtown"}, {"src": "media/0-intro/bitmaps/12-06-sensing-prosthetic-hand-MPL.png", "cue": "hand", "name": "Modular Prosthetic Limb", "sentence": "A prosthetic arm with sensors in its hand.", "source": "U.S. Navy photo, public domain", "h": 1242.0, "short": true, "id": "06-sensing-prosthetic-hand-MPL"}, {"src": "media/0-intro/bitmaps/13-07-autographic-tree-rings-illustration.png", "cue": "offenhuber", "name": "Tree rings", "sentence": "A trace that writes itself.", "source": "Photo: James St. John, CC BY 2.0", "h": 1237.7, "short": true, "id": "07-autographic-tree-rings-illustration"}, {"src": "media/0-intro/bitmaps/14-08b-labid-verse-8-arabic-only.png", "cue": "labid", "name": "Labid, Mu'allaqa, verse 8", "sentence": "The torrents uncover the ruins like writing whose pens renew it.", "source": "Arabic text: OpenITI", "h": 1048.5, "short": true, "id": "08b-labid-verse-8-arabic-only"}, {"src": "media/0-intro/bitmaps/15-09-diwan-01-khazal-era-desert-bw.png", "cue": "diwan", "name": "Diwan Khazaal", "sentence": "The house in the desert, in Sheikh Khaz'al's time.", "source": "Book scan, credit to log", "h": 1664.6, "short": true, "id": "09-diwan-01-khazal-era-desert-bw"}, {"src": "media/0-intro/bitmaps/16-09-diwan-02-museum-1958-morath-cropped.png", "cue": "diwan", "name": "Diwan Khazaal, 1958", "sentence": "As Kuwait's first national museum.", "source": "Book scan, credit to log", "h": 1370.3, "short": false, "id": "09-diwan-02-museum-1958-morath-cropped"}, {"src": "media/0-intro/bitmaps/17-09-diwan-04-museum-front-datsun.png", "cue": "diwan", "name": "Diwan Khazaal, museum years", "sentence": "The front of the museum.", "source": "Book scan, credit to log", "h": 1397.5, "short": false, "id": "09-diwan-04-museum-front-datsun"}, {"src": "media/0-intro/bitmaps/18-09-diwan-05-ruin-from-the-sand-zaman-2012.png", "cue": "diwan", "name": "Diwan Khazaal, 2012", "sentence": "The ruin from the sand.", "source": "Photo: Samira Akil Zaman, CC BY-NC-SA 2.0", "h": 1863.4, "short": false, "id": "09-diwan-05-ruin-from-the-sand-zaman-2012"}, {"src": "media/0-intro/bitmaps/19-09-diwan-06-ruin-courtyard-zaman-2012.png", "cue": "diwan", "name": "Diwan Khazaal, 2012", "sentence": "The courtyard in ruin.", "source": "Photo: Samira Akil Zaman, CC BY-NC-SA 2.0", "h": 1863.4, "short": false, "id": "09-diwan-06-ruin-courtyard-zaman-2012"}, {"src": "media/0-intro/bitmaps/20-09-diwan-07-ruin-tower-closeup-zaman-2012.png", "cue": "diwan", "name": "Diwan Khazaal, 2012", "sentence": "A tower before the fall of November 2018.", "source": "Photo: Samira Akil Zaman, CC BY-NC-SA 2.0", "h": 1863.4, "short": true, "id": "09-diwan-07-ruin-tower-closeup-zaman-2012"}];
@@ -391,7 +403,7 @@ function render(t) {
   rollTop.style.transform = `translateY(${2*STRIP - s}px)`;
   nameEl.style.transform = `translateY(${Math.min(0, 2*STRIP - s - NAME_GAP)}px)`;
   drawWorkflow(t);
-  drawDepth(t); drawDates(t);
+  drawDepth(t); drawDates(t); drawWay(t);
   const r = risen(t);
   strip.style.transform = `translateY(${ZONE_H - r}px)`;
   let cur = null, n = -1;
@@ -407,6 +419,44 @@ function render(t) {
   else if (t < START_FADE) { card.style.transition = 'none'; card.style.opacity = fadeIn; }
   else card.style.transition = '';
   clock.textContent = `${schedule.length} images at ${IMG_SPEED.toFixed(0)} px a second, done at ${((H+STRIP)/V).toFixed(0)} s · depth full at ${SHEET_FULL.toFixed(0)} s, passed at ${FLY_END.toFixed(0)} s · text at ${V.toFixed(0)} px a second, done at ${TEXT_END.toFixed(0)} s · now ${t.toFixed(1)} s`;
+}
+const way = document.getElementById('way'), wayMark = way.querySelector('i'), wayRing = way.querySelector('em'), wayLine = way.querySelector('b'), wayWords = [...way.querySelectorAll('span')];
+let wayAt = 0, wayLift = 0;
+function cutWords() {
+  const k = innerWidth / 1920 * Math.max(2, devicePixelRatio || 1), c = document.createElement('canvas'), x = c.getContext('2d');
+  c.width = Math.round(28.35 * k); c.height = Math.round(160 * k);
+  wayWords.forEach(w => {
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(0, k, -k, 0, c.width / 2, c.height);
+    x.font = '400 22px Didot, "Bodoni 72", "Bodoni MT", "Didot LT STD", serif'; if ('letterSpacing' in x) x.letterSpacing = '-0.4px'; x.textAlign = 'right';
+    const m = x.measureText('Sc'); x.fillText(w.dataset.w, 0, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    w.style.setProperty('--word', `url(${c.toDataURL()})`);
+  });
+  const d = document.createElement('div'); d.className = 'cut'; d.innerHTML = 'K<i></i>'; document.body.appendChild(d);
+  x.font = `400 ${parseFloat(getComputedStyle(d).fontSize)}px ${getComputedStyle(d).fontFamily}`; x.setTransform(1, 0, 0, 1, 0, 0);
+  wayLift = d.lastChild.getBoundingClientRect().bottom - d.getBoundingClientRect().top - x.measureText('K').actualBoundingBoxAscent / 2; d.remove();
+}
+cutWords(); addEventListener('resize', cutWords);
+const wayParts = [...way.querySelectorAll('u, b, em, i')], wayTold = [0, 0]; let waySeen = 0;
+let wayPlace = '';
+function drawWay(t) {
+  const k = x => Math.max(0, Math.min(1, x)), end = OUT_END - MDE_FADE, inside = t >= STRIP_END, place = !inside ? '' : view === 'storyboard' ? 'flat' : view === 'workflow' ? 'low' : wayPlace;
+  const run = view === 'storyboard' ? {on: told.on && !told.busy, n: told.n, of: STORY.length} : {on: view === 'workflow' && flow.on && !flow.busy, n: flow.n, of: WALK.length};
+  const stage = inside || t < FLY_END - OVERLAP_SECONDS ? 0 : 1;
+  let most = back ? 0 : inside ? +(run.on && run.n > 0 && run.n < run.of) : k((t - SHEET_FULL) / 1.5) * (1 - k((t - end + 2) / 1.5));
+  if (place !== wayPlace) { if (waySeen < 0.01) { way.className = wayPlace = place; waySeen = wayAt = 0; } else most = 0; }
+  waySeen += (most - waySeen) * 0.1; const seen = back && !wayPlace ? 0 : wayPlace ? waySeen : Math.min(waySeen, k((t - SHEET_FULL) / 0.3), 1 - k((t - end) / 0.5));
+  way.style.display = seen < 0.004 && most === 0 ? 'none' : '';
+  const others = Math.max(...wayTold.filter((_, i) => i !== stage));
+  wayWords.forEach((w, i) => { wayTold[i] += ((i === stage && (others < 0.05 || waySeen < 0.01) ? 1 : 0) - wayTold[i]) * 0.09; w.style.opacity = wayTold[i] * seen; });
+  wayParts.forEach(p => { p.style.opacity = seen; });
+  if (!wayPlace) wayAt += (k((t - SHEET_FULL) / (end - 2 - SHEET_FULL)) - wayAt) * 0.12; else if (most) wayAt += ((run.n - 1) / (run.of - 1) - wayAt) * 0.06;
+  const u = innerWidth / 1920, flat = wayPlace === 'flat', thin = Math.max(0.5, 0.5 * u), go = wayAt * 200 * u;
+  const X = flat ? innerWidth - 25 * u : innerWidth - 58.475 * u, Y = flat ? (EXTRA + Math.round(M - EXTRA) + told.high - (Y0 + 863 - HEADY) * told.big) * u : wayPlace ? innerHeight - 400 * u : innerHeight / 2 - 200 * u;
+  way.style.transform = `translate(${X}px, ${Y}px)`;
+  wayLine.style.transform = flat ? `translate(${-211 * u}px, -.5px) scaleY(${thin})` : `translate(-.5px, ${175 * u}px) scaleX(${thin})`;
+  wayMark.style.transform = `translate(${(flat ? go - 211 * u : 0) - 20}px, ${(flat ? 0 : 175 * u + go) - 20}px) scale(${(flat ? 22 : 16) * u / 40})`;
+  wayRing.style.transform = `translate(-20px, ${175 * u + go - 20}px) scale(${18 * u / 40})`;
+  wayWords.forEach(w => { w.style.transform = flat ? `translate(${-236 * u}px, ${-wayLift}px)` : ''; });
 }
 let arrived = false;
 let t = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, prev = null;
